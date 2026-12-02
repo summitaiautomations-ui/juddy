@@ -366,6 +366,7 @@
       <option value="all">Show: All discs</option>
       <option value="new">✨ New Arrivals only</option>
       <option value="factory">🏭 Factory new only</option>
+      <option value="glow">🌙 Glow discs only</option>
     </select>
     <select id="sortSel" aria-label="Sort discs">
       <option value="featured">Sort: Featured</option>
@@ -455,6 +456,7 @@ const VINTAGE=new Set(["263","522"]);
 // Factory-new (never thrown, straight from the manufacturer). Auto-detected when the notes say
 // "never thrown" or "brand new"; add ids here to force the banner on, or to FACTORY_NOT to force it off.
 const FACTORY_NEW=new Set([]), FACTORY_NOT=new Set([]);
+const isGlow=d=>/glow|eclipse|moonshine|\blunar\b/i.test([d.plastic,d.mold,d.notes].join(" "));
 const isFactory=d=>!AUTOGRAPHED.has(d.id)&&!FACTORY_NOT.has(d.id)&&(FACTORY_NEW.has(d.id)||/never thrown|brand new/i.test(d.notes||""));
 const COLLECTOR=new Set(["334","326","284","286","219","296","378","394","413","415","657"]);
 // Discs explicitly slotted into "Putters & Approach" — overrides the speed-based bucketer
@@ -514,7 +516,7 @@ function drawFilters(){
   bs.map(b=>'<option value="'+b+'"'+(b===BRAND?" selected":"")+'>'+b+'</option>').join("");}
 function draw(f){const q=(f||"").trim().toLowerCase().replace(/^#/,"");const qNum=(q&&[...q].every(c=>c>='0'&&c<='9'))?String(parseInt(q,10)):null;const match=d=>!q?true:(qNum!==null?String(parseInt(d.id,10))===qNum:[d.brand,d.mold,d.plastic,d.color,d.notes,d.id].join(" ").toLowerCase().includes(q));
  // sold/missing/removed discs are hidden from the storefront entirely; claimed ones show as "On hold"
- const list=NORM.filter(d=>!HIDE.has(d.status)&&(BRAND==="all"||d.brand===BRAND)&&(TYPE==="all"||catOf(d)===TYPE)&&(SHOW==="all"||(SHOW==="new"?NEW_ARRIVAL.has(d.id):isFactory(d)))&&match(d));
+ const list=NORM.filter(d=>!HIDE.has(d.status)&&(BRAND==="all"||d.brand===BRAND)&&(TYPE==="all"||catOf(d)===TYPE)&&(SHOW==="all"||(SHOW==="new"?NEW_ARRIVAL.has(d.id):SHOW==="glow"?isGlow(d):isFactory(d)))&&match(d));
  const held=d=>d.status==="claimed";
  const byPrice=(a,b)=>(parseFloat(b.price_usd)||0)-(parseFloat(a.price_usd)||0);
  const order=CATS.map(c=>c[0]).concat("Other"),groups={},sold=[];
@@ -619,7 +621,7 @@ renderCart();
 /* ── Flight chart + starter bag ─────────────────────────────────── */
 const CAT_COLOR={"Distance Drivers":"#ff8a5c","Fairway Drivers":"#ffd166","Midranges":"#7fe3a8","Putters & Approach":"#6cc4ff","Other":"#9fc0c2"};
 function chartList(){const q=(document.getElementById("q").value||"").trim().toLowerCase();
- return NORM.filter(d=>d.status==="available"&&parseFlight(d)&&(BRAND==="all"||d.brand===BRAND)&&(TYPE==="all"||catOf(d)===TYPE)&&(SHOW==="all"||(SHOW==="new"?NEW_ARRIVAL.has(d.id):isFactory(d)))&&
+ return NORM.filter(d=>d.status==="available"&&parseFlight(d)&&(BRAND==="all"||d.brand===BRAND)&&(TYPE==="all"||catOf(d)===TYPE)&&(SHOW==="all"||(SHOW==="new"?NEW_ARRIVAL.has(d.id):SHOW==="glow"?isGlow(d):isFactory(d)))&&
   (!q||[d.brand,d.mold,d.plastic,d.color,d.notes,d.id].join(" ").toLowerCase().includes(q.replace(/^#/,""))));}
 function drawChart(){const svg=document.getElementById("fc");if(!svg||document.getElementById("fcsec").hidden)return;
  const W=900,H=420,P={l:54,r:20,t:18,b:46};const xs=[-5,6],ys=[0,15];

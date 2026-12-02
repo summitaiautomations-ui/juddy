@@ -35,6 +35,10 @@
   .tile small{font-weight:600;color:var(--faint);font-size:12px;}
   .tile.feat{border-color:var(--aqua-deep);background:linear-gradient(160deg,rgba(58,214,214,.12),rgba(58,214,214,.03));}
   .tile.gear{border-style:dashed;}
+  .tile.glow{grid-column:1/-1;flex-direction:row;gap:10px;font-size:18px;min-height:64px;border-color:#5dff9a;color:#c9ffd9;
+    background:radial-gradient(circle at 20% 50%,rgba(93,255,154,.28),transparent 60%),linear-gradient(160deg,#10261f,#0a1a1f);text-shadow:0 0 12px rgba(93,255,154,.8);}
+  .tile.glow small{color:#8fdcae;text-shadow:none;font-size:13px;}
+  .crumbs .gl{color:#7dffb0;border-color:#2f7a52;}
   .types{display:flex;gap:7px;overflow-x:auto;margin:0 0 6px;padding-bottom:4px;}
   .types button{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--foam);font:700 14px var(--sans);cursor:pointer;}
   .types button[aria-pressed="true"]{background:var(--aqua);border-color:var(--aqua);color:#04231b;}
@@ -196,6 +200,7 @@ const short=b=>b.replace(/ Disc Golf( Supply)?$| Discs?$/,"");
 function typeOf(m){if(TYPES.includes(m.type))return m.type;const s=m.flight?parseFloat(m.flight):NaN;
  if(!isNaN(s))return s>=10?"Distance":s>=6?"Fairway":s>=4?"Midrange":"Putter";
  return m.type==="Midrange"||m.type==="Putter"?m.type:m.type==="Driver"?"Fairway":"Other";}
+const GL=/glow|eclipse|moonshine/i, glowM=m=>m.plastics.some(p=>GL.test(p.name));
 const flightBoxes=f=>f?'<span class="fl">'+f.split("/").map(n=>'<i>'+esc(n)+'</i>').join("")+'</span>':'';
 let BR=[], USED=[], S={brand:null,mold:null,plastic:null,q:"",t:""}, D={w:"Any",color:"",qty:1,ph:0};
 let LIST=[], O={meet:"Modest Putting",meetOther:"",paw:"No thanks",nm:"",cell:"",em:"",nt:""};
@@ -225,7 +230,7 @@ const inStock=p=>p.weights?p.weights.filter(w=>w.s==="in").length:0;
 const blank=n=>'<span class="blank">'+esc(n)+'</span>';
 
 /* ---------- render ---------- */
-function crumbs(){const c=[];const lab=S.brand==="__gear"?"Gear":S.brand==="__any"?"Other":short(S.brand||"");
+function crumbs(){const c=[];if(S.glow)c.push('<button type="button" class="gl" data-unglow="1">🌙 Glow ✕</button>');const lab=S.brand==="__gear"?"Gear":S.brand==="__any"?"Other":short(S.brand||"");
  if(S.brand)c.push('<button type="button" data-go="brand">‹ Brands</button>');
  if(S.mold)c.push('<span class="sep">›</span><button type="button" data-go="mold">'+esc(lab)+'</button>');
  if(S.plastic&&S.brand!=="__gear"&&!S.custom&&moldOf()&&moldOf().plastics.length>1)c.push('<span class="sep">›</span><button type="button" data-go="plastic">'+esc(S.mold)+'</button>');
@@ -239,30 +244,31 @@ function card(m){const u=usedFor(m.mold),ph=m.photos,more=ph.length-4;
   '</span></button>';}
 function render(scroll){crumbs();let h="";const q=S.q.trim().toLowerCase();
  if(!S.brand){
-  const list=BR.filter(b=>!q||b.brand.toLowerCase().includes(q)).sort((a,b)=>{const fa=FEATURED.indexOf(a.brand),fb=FEATURED.indexOf(b.brand);
+  const nOf=b=>S.glow?b.molds.filter(glowM).length:b.molds.length, ng=BR.reduce((a,b)=>a+b.molds.filter(glowM).length,0);
+  const list=BR.filter(b=>nOf(b)&&(!q||b.brand.toLowerCase().includes(q))).sort((a,b)=>{const fa=FEATURED.indexOf(a.brand),fb=FEATURED.indexOf(b.brand);
    return (fa<0?99:fa)-(fb<0?99:fb)||a.brand.localeCompare(b.brand);});
-  h='<h2 class="stepq">Pick a brand</h2><input class="search" id="q" type="search" placeholder="Search brands" value="'+esc(S.q)+'" autocomplete="off">'+
-   '<div class="grid">'+list.map(b=>'<button type="button" class="tile'+(FEATURED.includes(b.brand)?' feat':'')+'" data-brand="'+esc(b.brand)+'">'+esc(short(b.brand))+'<small>'+b.molds.length+' discs</small></button>').join("")+
-   ((!q||"gear bags carts".includes(q))?'<button type="button" class="tile gear" data-brand="__gear">🎒 Gear</button>':'')+'</div>'+
+  h='<h2 class="stepq">'+(S.glow?'🌙 Glow discs<small>Pick a brand</small>':'Pick a brand')+'</h2><input class="search" id="q" type="search" placeholder="Search brands" value="'+esc(S.q)+'" autocomplete="off">'+
+   '<div class="grid">'+(!S.glow&&!q?'<button type="button" class="tile glow" data-glow="1">🌙 Glow discs <small>'+ng+'</small></button>':'')+list.map(b=>'<button type="button" class="tile'+(FEATURED.includes(b.brand)?' feat':'')+'" data-brand="'+esc(b.brand)+'">'+esc(short(b.brand))+'<small>'+nOf(b)+' discs</small></button>').join("")+
+   ((!S.glow&&(!q||"gear bags carts".includes(q)))?'<button type="button" class="tile gear" data-brand="__gear">🎒 Gear</button>':'')+'</div>'+
    (list.length?'':'<div class="other"><button type="button" data-anybrand="1">+ Ask for &ldquo;'+esc(S.q)+'&rdquo;</button></div>');
  } else if(S.brand==="__gear"&&!S.mold){
   h='<h2 class="stepq">Gear</h2><div class="grid">'+GEAR.map(g=>'<button type="button" class="tile" data-mold="'+esc(g)+'">'+esc(g)+'</button>').join("")+'</div>';
  } else if(S.brand==="__gear"||S.custom){ h=detail(null);
  } else if(!S.mold){
-  const B=brandOf(S.brand),list=B.molds.filter(m=>(!q||m.mold.toLowerCase().includes(q))&&(!S.t||m.t===S.t));
-  const has=[...TYPES,"Other"].filter(t=>B.molds.some(m=>m.t===t));
+  const B=brandOf(S.brand),list=B.molds.filter(m=>(!q||m.mold.toLowerCase().includes(q))&&(!S.t||m.t===S.t)&&(!S.glow||glowM(m)));
+  const has=[...TYPES,"Other"].filter(t=>B.molds.some(m=>m.t===t&&(!S.glow||glowM(m))));
   h='<h2 class="stepq">'+esc(short(S.brand))+'</h2><input class="search" id="q" type="search" placeholder="Search '+B.molds.length+' discs" value="'+esc(S.q)+'" autocomplete="off">'+
    (has.length>1?'<div class="types"><button type="button" data-t="" aria-pressed="'+!S.t+'">All</button>'+has.map(t=>'<button type="button" data-t="'+t+'" aria-pressed="'+(S.t===t)+'">'+esc(TLAB[t])+'</button>').join("")+'</div>':'')+
    has.map(t=>{const g=list.filter(m=>m.t===t);return g.length?'<h3 class="sec">'+esc(TLAB[t])+'</h3><div class="grid mgrid">'+g.map(card).join("")+'</div>':'';}).join("")+
    (list.length?'':'<div class="empty">No match.</div>')+
    '<div class="other"><button type="button" data-custom="1">+ Other '+esc(short(S.brand))+' disc</button></div>';
  } else if(!S.plastic){
-  const M=moldOf();if(M.plastics.length===1){S.plastic=M.plastics[0].name;return render(scroll);}
+  const M=moldOf(),PL=M.plastics.filter(p=>!S.glow||GL.test(p.name));if(PL.length===1){S.plastic=PL[0].name;return render(scroll);}
   h='<h2 class="stepq">'+esc(S.mold)+'<small>Plastic</small></h2>'+usedTip(S.mold)+'<div class="plist">'+
-   [...M.plastics].sort((a,b)=>inStock(b)-inStock(a)).map(p=>{const n=inStock(p);
+   [...PL].sort((a,b)=>inStock(b)-inStock(a)).map(p=>{const n=inStock(p);
     return '<button type="button" class="prow" data-plastic="'+esc(p.name)+'"><span>'+esc(p.name)+'</span>'+
      (p.weights?'<span class="st'+(n?'':' out')+'">'+(n?'● In stock':'Out')+'</span>':'<span class="st" style="color:var(--aqua)">›</span>')+'</button>';}).join("")+
-   '<button type="button" class="prow" data-plastic="Any"><span>Any plastic</span><span class="st" style="color:var(--aqua)">›</span></button></div>';
+   '<button type="button" class="prow" data-plastic="'+(S.glow?'Any glow':'Any')+'"><span>'+(S.glow?'Any glow plastic':'Any plastic')+'</span><span class="st" style="color:var(--aqua)">›</span></button></div>';
  } else h=detail(moldOf());
  $("step").innerHTML=h;
  const qi=$("q");if(qi)qi.oninput=e=>{S.q=e.target.value;const pos=e.target.selectionStart;render();const n=$("q");n.focus();n.setSelectionRange(pos,pos);};
@@ -278,7 +284,7 @@ function detail(M){const gear=S.brand==="__gear",free=gear||S.custom,P=M&&M.plas
      return '<button type="button" class="chip" data-w="'+esc(lab)+'" aria-pressed="'+(D.w===lab)+'"'+(out?' disabled':'')+'>'+esc(lab)+'</button>';}).join("")
     :WEIGHTS.map(lab=>'<button type="button" class="chip" data-w="'+lab+'" aria-pressed="'+(D.w===lab)+'">'+lab+'</button>').join(""))+'</div></div>';}
  const head=gear?esc(S.mold):S.custom?"Which disc?":esc(S.mold);
- const sub=gear||S.custom?"":esc(short(S.brand))+(S.plastic&&S.plastic!=="Any"?" · "+esc(S.plastic):"");
+ const sub=gear||S.custom?"":esc(short(S.brand))+(S.plastic&&!/^Any/.test(S.plastic)?" · "+esc(S.plastic):"");
  return '<h2 class="stepq">'+head+(sub?'<small>'+sub+'</small>':'')+'</h2>'+(M?usedTip(S.mold):'')+
   '<div class="detail">'+(M?'<div class="photo"><div id="bigph">'+(ph[D.ph]?'<img src="'+esc(ph[D.ph])+'" alt="">':blank(S.mold))+'</div>'+flightBoxes(M.flight)+'</div>':'')+'<div>'+
   (free?'<div class="fld"><label>'+(gear?'What?':'Disc')+'</label><input class="txt" id="dItem"></div>':'')+
@@ -309,11 +315,13 @@ const fresh=()=>{D={w:"Any",color:"",qty:1,ph:0};};
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{let b;
  if(b=e.target.closest("[data-go]")){const g=b.dataset.go;
-  if(g==="brand")S={brand:null,mold:null,plastic:null,q:"",t:""};
+  if(g==="brand")S={brand:null,mold:null,plastic:null,q:"",t:"",glow:S.glow};
   else if(g==="mold"){S.mold=null;S.plastic=null;S.custom=false;S.q="";} else S.plastic=null;render(true);return;}
+ if(e.target.closest("[data-glow]")){S={brand:null,mold:null,plastic:null,q:"",t:"",glow:true};render(true);return;}
+ if(e.target.closest("[data-unglow]")){S.glow=false;if(S.plastic==="Any glow")S.plastic="Any";render();return;}
  if(b=e.target.closest("[data-t]")){S.t=b.dataset.t;render();return;}
  if(b=e.target.closest("[data-anybrand]")){S={brand:S.q.trim()||"__any",mold:"?",plastic:"?",q:"",t:"",custom:true};fresh();render(true);return;}
- if(b=e.target.closest("[data-brand]")){S={brand:b.dataset.brand,mold:null,plastic:null,q:"",t:""};render(true);return;}
+ if(b=e.target.closest("[data-brand]")){S={brand:b.dataset.brand,mold:null,plastic:null,q:"",t:"",glow:S.glow};render(true);return;}
  if(b=e.target.closest("[data-mold]")){S.mold=b.dataset.mold;S.plastic=null;S.q="";fresh();render(true);return;}
  if(b=e.target.closest("[data-custom]")){S.mold="?";S.plastic="?";S.custom=true;fresh();render(true);return;}
  if(b=e.target.closest("[data-plastic]")){S.plastic=b.dataset.plastic;fresh();render(true);return;}
@@ -328,9 +336,9 @@ document.addEventListener("click",e=>{let b;
   const bname=S.brand==="__any"?"":S.brand;
   const title=gear?item:S.custom?[short(bname),item].filter(Boolean).join(" "):short(S.brand)+" "+S.mold;
   const sub=gear?[S.mold,D.color].filter(Boolean).join(" · ")
-   :[S.custom?"":(S.plastic==="Any"?"any plastic":S.plastic),D.w==="Any"?"any weight":D.w,D.color].filter(Boolean).join(" · ");
+   :[S.custom?"":(S.plastic==="Any"?"any plastic":S.plastic==="Any glow"?"any glow plastic":S.plastic),D.w==="Any"?"any weight":D.w,D.color].filter(Boolean).join(" · ");
   LIST.push({title,sub,qty:D.qty,img:ph[D.ph]||ph[0]||""});save();tray();toast("✓ Added");
-  const keep=(S.brand==="__any")?null:S.brand;S={brand:keep,mold:null,plastic:null,q:"",t:S.t||""};render(true);return;}
+  const keep=(S.brand==="__any")?null:S.brand;S={brand:keep,mold:null,plastic:null,q:"",t:S.t||"",glow:S.glow};render(true);return;}
  if(b=e.target.closest("[data-rm]")){LIST.splice(+b.dataset.rm,1);save();tray();if(!LIST.length)open_(false);return;}
  if(b=e.target.closest("[data-meet]")){O.meet=b.dataset.meet;save();tray();if(O.meet==="Somewhere else")$("meetOther").focus();return;}
  if(b=e.target.closest("[data-paw]")){O.paw=b.dataset.paw;save();tray();return;}

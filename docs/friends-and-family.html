@@ -154,8 +154,53 @@
   @media (max-width:640px){.hdr-in{flex-wrap:wrap;row-gap:6px;padding:8px 12px;}.hdr .topnav{order:3;width:100%;margin:0;justify-content:flex-start;font-size:13.5px;}
     .hdr .srch{margin-left:auto;}}
 </style>
+<!-- ffgate:v1 -->
+<script>
+  window.FF_HASH="b69a6579fdd792e7d472f1701191a44c8e8f85b7506304b0cd94a9bc1724084d";
+  (function(){var ok=false;try{ok=localStorage.getItem("dd_ff_ok")===window.FF_HASH;}catch(e){}
+    if(!ok)document.documentElement.classList.add("locked");})();
+</script>
+<style>
+  #ffGate{display:none;}
+  html.locked body>*:not(#ffGate){display:none!important;}
+  html.locked #ffGate{display:grid;min-height:100vh;place-items:center;padding:24px 16px;box-sizing:border-box;}
+  #ffGate form{width:100%;max-width:340px;text-align:center;}
+  #ffGate img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid rgba(223,243,241,.2);}
+  #ffGate h1{font-size:24px;margin:14px 0 4px;}
+  #ffGate p{color:var(--muted);margin:0 0 18px;font-size:15px;}
+  #ffGate input{width:100%;box-sizing:border-box;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--panel);
+    color:var(--ink);font:16px var(--sans);text-align:center;}
+  #ffGate input:focus{outline:2px solid var(--aqua);outline-offset:1px;}
+  #ffGate button{margin-top:10px;width:100%;padding:13px;border:0;border-radius:12px;background:var(--aqua);color:#04231b;font-weight:800;font-size:16px;cursor:pointer;}
+  #ffGate .err{color:#ff8a8a;min-height:20px;margin:10px 0 0;font-size:14px;}
+  #ffGate .home{display:inline-block;margin-top:14px;color:var(--aqua);font-size:14px;}
+</style>
 </head>
 <body>
+<div id="ffGate">
+  <form id="ffGateForm" autocomplete="off">
+    <img src="logo.jpg" alt="">
+    <h1>Friends &amp; Family</h1>
+    <p>Enter the passcode Juddy sent you.</p>
+    <input id="ffCode" type="password" placeholder="Passcode" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Passcode">
+    <button type="submit">Let me in</button>
+    <div class="err" id="ffErr"></div>
+    <a class="home" href="./">← Back to Disc Diver</a>
+  </form>
+</div>
+<script>
+  document.getElementById("ffGateForm").addEventListener("submit",async function(e){
+    e.preventDefault();
+    var v=document.getElementById("ffCode").value.trim().toLowerCase().replace(/\s+/g,"");
+    var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));
+    var h=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+    if(h===window.FF_HASH){try{localStorage.setItem("dd_ff_ok",h);}catch(e){}
+      document.documentElement.classList.remove("locked");window.scrollTo(0,0);}
+    else{document.getElementById("ffErr").textContent="That's not it. Text Juddy for the passcode.";}
+  });
+  if(document.documentElement.classList.contains("locked"))document.getElementById("ffCode").focus();
+</script>
+
 <header class="hdr static"><!-- header:v2 -->
   <div class="hdr-in">
     <a class="mark" href="./"><img src="logo.jpg" alt="">Disc Diver</a>

@@ -89,6 +89,7 @@
   .add{width:100%;padding:15px;border-radius:12px;border:0;background:var(--aqua);color:#04231b;font:800 17px var(--sans);cursor:pointer;}
   .usedtip{display:inline-block;margin:0 0 14px;padding:8px 12px;border-radius:10px;background:rgba(242,201,76,.1);border:1px solid rgba(242,201,76,.4);font-size:14px;font-weight:700;text-decoration:none;}
   .usedtip b{color:var(--gold);}
+  .watch{display:block;text-align:center;margin-top:12px;color:var(--aqua);font-weight:800;font-size:14px;text-decoration:none;}
   .empty{color:var(--muted);text-align:center;padding:30px 10px;}
   .other{margin-top:18px;text-align:center;}
   .other button{background:none;border:1px dashed var(--aqua-deep);color:var(--aqua);font-weight:800;font-size:14px;cursor:pointer;padding:10px 16px;border-radius:10px;}
@@ -150,7 +151,7 @@
 </main>
 
 <section class="ustrip" id="ustrip" hidden><div class="uin">
-  <div class="uhead"><h2>🥏 Or grab one used</h2><a href="./#shop">Shop used →</a></div>
+  <div class="uhead"><h2>🥏 Or grab one used</h2><span style="display:flex;gap:8px"><a href="wishlist.html?type=notify" style="background:transparent;color:var(--aqua);border:1px solid var(--aqua)">🔔 Alert me</a><a href="./#shop">Shop used →</a></span></div>
   <div class="urow" id="urow"></div></div></section>
 <footer>Stock changes fast. I&rsquo;ll confirm before ordering.</footer>
 
@@ -291,7 +292,7 @@ function detail(M){const gear=S.brand==="__gear",free=gear||S.custom,P=M&&M.plas
   (ph.length>1?'<div class="fld"><label>Color</label><div class="sw" id="sw">'+ph.map((p,i)=>'<button type="button" data-ph="'+i+'" aria-pressed="'+(D.ph===i)+'" title="'+esc(colorOf(p))+'"><img src="'+esc(p)+'" alt="'+esc(colorOf(p))+'"></button>').join("")+'</div></div>':'')+
   w+'<div class="fld"><label>'+(ph.length>1?'Or type a color':gear?'Size / color':'Color')+'</label><input class="txt" id="dColor" placeholder="Any" value="'+esc(D.color)+'"></div>'+
   '<div class="fld"><label>Qty</label><div class="qty"><button type="button" data-q="-1" aria-label="Fewer">−</button><span id="dq">'+D.qty+'</span><button type="button" data-q="1" aria-label="More">+</button></div></div>'+
-  '<button type="button" class="add" id="addBtn">Add to list</button></div></div>';}
+  '<button type="button" class="add" id="addBtn">Add to list</button>'+(M?'<a class="watch" href="wishlist.html?type=notify&brand='+encodeURIComponent(short(S.brand))+'&mold='+encodeURIComponent(S.mold)+'">🔔 Or alert me when a used one turns up</a>':'')+'</div></div>';}
 
 /* ---------- list ---------- */
 function tray(){const n=LIST.reduce((a,i)=>a+i.qty,0);

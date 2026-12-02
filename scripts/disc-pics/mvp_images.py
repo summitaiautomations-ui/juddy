@@ -88,6 +88,7 @@ def main(path):
                 if urls:
                     break
             hits = pick(urls, line["plastic"], m["mold"]) if urls else []
+            hits = [h for h in hits if "combo" not in h.lower()]  # "Combo" shots are side views, not the front
             if hits:
                 got += 1
                 m["img"] = hits[0]

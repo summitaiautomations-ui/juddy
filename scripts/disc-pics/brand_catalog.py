@@ -36,6 +36,22 @@ def get(url):
         time.sleep(0.35)
 
 
+TYPES = {"distance driver": "Distance", "fairway driver": "Fairway", "mid range": "Midrange", "midrange": "Midrange",
+         "putt": "Putter", "approach": "Putter"}
+
+
+def flight_info(page):
+    """Return (flight '5/4/0/3' or '', type 'Distance'|'Fairway'|'Midrange'|'Putter'|'') from a mold page."""
+    t = re.sub(r"\s+", " ", H.unescape(re.sub(r"<[^>]+>", " ", page)))
+    f = re.search(r"Manufacturer Flight Numbers\s*(-?[\d.]+\s*/\s*-?[\d.]+\s*/\s*-?[\d.]+\s*/\s*-?[\d.]+)", t)
+    u = re.search(r"Primary Use:\s*([A-Za-z &/]+?)\s+(?:Stability|Recommended|Plastic)", t)
+    typ = ""
+    if u:
+        low = u.group(1).lower()
+        typ = next((v for k, v in TYPES.items() if k in low), "")
+    return (f.group(1).replace(" ", "") if f else ""), typ
+
+
 def nice(slug):
     w = slug.replace("-", " ").split()
     return " ".join(x.upper() if x in ("x", "z", "s", "g", "k1", "k3", "xl") or len(x) <= 2 and x.isalpha() and x not in ("of",) else x.capitalize() for x in w)
@@ -67,7 +83,8 @@ def main(dst):
             if not t:  # not a disc page (bag, apparel...)
                 continue
             items.append({"mold": mold.strip(), "img": f"{SITE}/{img.group(1)}" if img else "",
-                          "plastics": sorted({nice(p) for p in plastics}), "slug": ms})
+                          "plastics": sorted({nice(p) for p in plastics}), "slug": ms,
+                          **dict(zip(("flight", "type"), flight_info(page)))})
         out["brands"].append({"brand": name, "molds": items})
         total += len(items)
         print(f"{name}: {len(items)} molds", flush=True)

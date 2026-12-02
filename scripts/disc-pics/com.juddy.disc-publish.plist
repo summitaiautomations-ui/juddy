@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin</string>
+	</dict>
+	<key>Label</key>
+	<string>com.juddy.disc-publish</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/bash</string>
+		<string>/Users/juddy/juddy/scripts/disc-pics/auto-publish.sh</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StartInterval</key>
+	<integer>900</integer>
+	<key>ThrottleInterval</key>
+	<integer>15</integer>
+	<key>WatchPaths</key>
+	<array>
+		<string>/Users/juddy/juddy/disc-pics-data/sheet.csv</string>
+		<string>/Users/juddy/juddy/disc-pics-data/inventory.csv</string>
+		<string>/Users/juddy/juddy/docs</string>
+	</array>
+</dict>
+</plist>

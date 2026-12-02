@@ -21,7 +21,11 @@
     background:linear-gradient(180deg,#eafcfb,#7fd9dd);-webkit-background-clip:text;background-clip:text;color:transparent;}
   .lede{margin:6px 0 0;color:var(--muted);font-size:15px;font-weight:600;}
   .wrap{max-width:1040px;margin:0 auto;padding:12px 18px;}
-  .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 12px;font-size:14px;min-height:34px;}
+  .crumbs{position:sticky;top:0;z-index:15;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 -18px 12px;padding:8px 18px;font-size:14px;min-height:50px;
+    background:rgba(8,24,32,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid transparent;}
+  .crumbs:not(:empty){border-bottom-color:var(--line);}
+  .crumbs .back{background:var(--aqua);color:#04231b;border-color:var(--aqua);font-weight:800;}
+  .crumbs .here{font-weight:800;color:var(--ink);padding:0 4px;}
   .crumbs button{background:var(--panel);border:1px solid var(--line);color:var(--aqua);padding:7px 12px;border-radius:999px;font-weight:700;cursor:pointer;}
   .crumbs .sep{color:var(--faint);}
   .stepq{margin:0 0 12px;font-size:24px;font-weight:800;letter-spacing:-.01em;}
@@ -231,11 +235,31 @@ const inStock=p=>p.weights?p.weights.filter(w=>w.s==="in").length:0;
 const blank=n=>'<span class="blank">'+esc(n)+'</span>';
 
 /* ---------- render ---------- */
-function crumbs(){const c=[];if(S.glow)c.push('<button type="button" class="gl" data-unglow="1">🌙 Glow ✕</button>');const lab=S.brand==="__gear"?"Gear":S.brand==="__any"?"Other":short(S.brand||"");
- if(S.brand)c.push('<button type="button" data-go="brand">‹ Brands</button>');
- if(S.mold)c.push('<span class="sep">›</span><button type="button" data-go="mold">'+esc(lab)+'</button>');
- if(S.plastic&&S.brand!=="__gear"&&!S.custom&&moldOf()&&moldOf().plastics.length>1)c.push('<span class="sep">›</span><button type="button" data-go="plastic">'+esc(S.mold)+'</button>');
+function crumbs(){const c=[];const lab=S.brand==="__gear"?"Gear":S.brand==="__any"?"Other":short(S.brand||"");
+ const multi=S.plastic&&S.brand!=="__gear"&&!S.custom&&moldOf()&&moldOf().plastics.length>1;
+ if(S.brand||S.glow)c.push('<button type="button" class="back" data-back="1">‹ Back</button>');
+ if(S.brand)c.push('<button type="button" data-go="brand">Brands</button>');
+ if(S.brand&&S.mold)c.push('<span class="sep">›</span><button type="button" data-go="mold">'+esc(lab)+'</button>');
+ if(multi)c.push('<span class="sep">›</span><button type="button" data-go="plastic">'+esc(S.mold)+'</button>');
+ if(S.glow)c.push('<button type="button" class="gl" data-unglow="1">🌙 Glow ✕</button>');
  $("crumbs").innerHTML=c.join(" ");}
+/* ---------- history: phone back button / swipe goes back one step, not off the page ---------- */
+const SCR={};let POPPING=false,TRAYH=false;
+function hashOf(){const a=[];if(S.glow)a.push("g=1");if(S.brand)a.push("b="+encodeURIComponent(S.brand));
+ if(S.mold)a.push("m="+encodeURIComponent(S.mold));if(S.plastic)a.push("p="+encodeURIComponent(S.plastic));if(S.custom)a.push("c=1");return a.join("&");}
+function fromHash(){const u=new URLSearchParams(location.hash.slice(1));
+ const s={brand:u.get("b"),mold:u.get("m"),plastic:u.get("p"),custom:u.get("c")==="1",glow:u.get("g")==="1",q:"",t:""};
+ if(s.brand&&!["__gear","__any"].includes(s.brand)&&!brandOf(s.brand))s.brand=null;
+ if(!s.brand){s.mold=s.plastic=null;s.custom=false;}
+ if(s.mold&&!s.custom&&s.brand!=="__gear"&&!(brandOf(s.brand)||{molds:[]}).molds.some(m=>m.mold===s.mold)){s.mold=s.plastic=null;}
+ return s;}
+function syncHash(){const h=hashOf(),cur=location.hash.slice(1);if(h===cur)return;
+ const url=location.pathname+location.search+(h?"#"+h:"");
+ if(POPPING)history.replaceState({dd:1},"",url);else{SCR[cur]=scrollY;history.pushState({dd:1},"",url);}}
+function upOne(){if(S.plastic&&!S.custom&&S.brand!=="__gear"&&moldOf()&&moldOf().plastics.length>1)S.plastic=null;
+ else if(S.mold){S.mold=S.plastic=null;S.custom=false;}else if(S.brand)S.brand=null;else S.glow=false;S.q="";render(true);}
+addEventListener("popstate",()=>{if($("tray").classList.contains("open")){TRAYH=false;open_(false);return;}
+ POPPING=true;S=fromHash();render();POPPING=false;scrollTo(0,SCR[location.hash.slice(1)]||0);});
 function card(m){const u=usedFor(m.mold),ph=m.photos,more=ph.length-4;
  return '<button type="button" class="card" data-mold="'+esc(m.mold)+'">'+
   (u.length?'<span class="badge used">🥏 '+u.length+' used</span>':'')+(m.isNew?'<span class="badge new">NEW</span>':'')+
@@ -273,7 +297,8 @@ function render(scroll){crumbs();let h="";const q=S.q.trim().toLowerCase();
  } else h=detail(moldOf());
  $("step").innerHTML=h;
  const qi=$("q");if(qi)qi.oninput=e=>{S.q=e.target.value;const pos=e.target.selectionStart;render();const n=$("q");n.focus();n.setSelectionRange(pos,pos);};
- if(scroll)$("crumbs").scrollIntoView({behavior:"smooth",block:"start"});}
+ syncHash();try{localStorage.setItem("dd_ff_seen","1");}catch(_){}
+ if(scroll)scrollTo({top:Math.min(scrollY,$("step").offsetTop-60),behavior:"smooth"});}
 function usedTip(mold){const u=usedFor(mold);if(!u.length)return "";const lo=Math.min(...u.map(d=>parseFloat(d.price_usd)||99));
  return '<a class="usedtip" href="./?q='+encodeURIComponent(u[0].mold)+'#shop">🥏 '+u.length+' used from <b>$'+lo+'</b> →</a>';}
 function photosFor(M){if(!M)return[];const P=M.plastics.find(p=>p.name===S.plastic);return (P&&P.photos.length)?P.photos:M.photos;}
@@ -318,6 +343,7 @@ document.addEventListener("click",e=>{let b;
  if(b=e.target.closest("[data-go]")){const g=b.dataset.go;
   if(g==="brand")S={brand:null,mold:null,plastic:null,q:"",t:"",glow:S.glow};
   else if(g==="mold"){S.mold=null;S.plastic=null;S.custom=false;S.q="";} else S.plastic=null;render(true);return;}
+ if(e.target.closest("[data-back]")){if(history.state&&history.state.dd)history.back();else upOne();return;}
  if(e.target.closest("[data-glow]")){S={brand:null,mold:null,plastic:null,q:"",t:"",glow:true};render(true);return;}
  if(e.target.closest("[data-unglow]")){S.glow=false;if(S.plastic==="Any glow")S.plastic="Any";render();return;}
  if(b=e.target.closest("[data-t]")){S.t=b.dataset.t;render();return;}
@@ -343,8 +369,8 @@ document.addEventListener("click",e=>{let b;
  if(b=e.target.closest("[data-rm]")){LIST.splice(+b.dataset.rm,1);save();tray();if(!LIST.length)open_(false);return;}
  if(b=e.target.closest("[data-meet]")){O.meet=b.dataset.meet;save();tray();if(O.meet==="Somewhere else")$("meetOther").focus();return;}
  if(b=e.target.closest("[data-paw]")){O.paw=b.dataset.paw;save();tray();return;}
- if(e.target.closest("#fab")){open_(true);return;}
- if(e.target.closest("#x")||e.target.id==="bg"){open_(false);return;}
+ if(e.target.closest("#fab")){open_(true);history.pushState({dd:1,tray:1},"",location.href);TRAYH=true;return;}
+ if(e.target.closest("#x")||e.target.id==="bg"){if(TRAYH)history.back();else open_(false);return;}
  if(b=e.target.closest("#sendText,#sendEmail")){const miss=!O.nm.trim()?"nm":O.cell.replace(/\D/g,"").length<10?"cell":O.em&&!/^\S+@\S+\.\S+$/.test(O.em)?"em":"";
   if(miss){e.preventDefault();$("err").textContent={nm:"Add your name.",cell:"Add your cell so I can text you updates.",em:"Check your email."}[miss];$(miss).focus();return;}
   $("err").textContent="";const body=message();
@@ -352,7 +378,7 @@ document.addEventListener("click",e=>{let b;
    :"mailto:"+EMAIL+"?bcc=summitaiautomations@gmail.com&subject="+encodeURIComponent("Friends & Family order — "+O.nm)+"&body="+encodeURIComponent(body);}
 });
 ["nm","cell","em","nt","meetOther"].forEach(id=>$(id).addEventListener("input",e=>{O[id]=e.target.value;save();}));
-document.addEventListener("keydown",e=>{if(e.key==="Escape")open_(false);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("tray").classList.contains("open")){if(TRAYH)history.back();else open_(false);}});
 
 /* ---------- load ---------- */
 function parseRows(t){const R=[];let row=[],f="",i=0,q=false;while(i<t.length){const c=t[i];
@@ -370,7 +396,7 @@ Promise.all([
   const pick=[...USED].sort(()=>Math.random()-.5).slice(0,10);
   $("urow").innerHTML=pick.map(d=>'<a class="ucard" href="./?q=%23'+d.id+'#shop"><img loading="lazy" src="'+esc(d.photo_url)+'" alt=""><div>'+esc([d.brand,d.mold].filter(x=>x&&x!=="unknown").join(" "))+'<b>$'+esc(d.price_usd)+'</b></div></a>').join("");
   $("ustrip").hidden=!pick.length;}
- $("nb").textContent=BR.length;render();tray();});
+ $("nb").textContent=BR.length;S=fromHash();POPPING=true;render();POPPING=false;history.replaceState({dd:0},"",location.href);tray();});
 </script>
 </body>
 </html>

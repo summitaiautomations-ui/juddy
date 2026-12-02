@@ -189,7 +189,7 @@
 const PHONE="+17634964851", EMAIL="juddyneal@gmail.com";
 const CSV_URL="https://raw.githubusercontent.com/summitaiautomations-ui/juddy/claude/photobooth-disc-pics-vueawx/disc-pics-data/sheet.csv";
 const MEET=["Modest Putting","Local meetup","Somewhere else"], PAW=["No thanks","+$1","+$2"];
-const FEATURED=["MVP","Axiom","Streamline","Discmania","Dynamic Discs","Latitude 64","Westside Discs","Kastaplast","Huk Lab","Trash Panda Disc Golf"];
+const FEATURED=["MVP","Axiom","Streamline","Discraft","Discmania","Dynamic Discs","Latitude 64","Westside Discs","Kastaplast","Huk Lab","Trash Panda Disc Golf"];
 const GEAR=["Bags","Carts","Apparel & hats","Towels & grip","Glow & lights","Minis & markers","Starter sets","Something else"];
 const TYPES=["Distance","Fairway","Midrange","Putter"], TLAB={Distance:"Distance Drivers",Fairway:"Fairway Drivers",Midrange:"Midrange",Putter:"Putters",Other:"Other"};
 const WEIGHTS=["Any","150-159g","160-169g","170-175g","175g+"];
@@ -227,7 +227,7 @@ function fromMVP(cat){const by={};
  return Object.values(by).map(b=>({brand:b.brand,stock:true,molds:Object.values(b.molds)}));}
 function fromInf(cat){return cat.brands.filter(b=>b.molds.length).map(b=>({brand:b.brand,stock:false,
  molds:b.molds.map(m=>({mold:m.mold,type:m.type,flight:m.flight||"",photos:uniq([m.img,...m.plastics.map(p=>p&&p.img)]),
-  plastics:m.plastics.map(p=>typeof p==="string"?{name:p,photos:[]}:{name:p.name,photos:uniq([p.img])})}))}));}
+  plastics:m.plastics.map(p=>typeof p==="string"?{name:p,photos:[]}:{name:p.name,photos:uniq([p.img]),weights:p.weights})}))}));}
 function prep(B){B.molds.forEach(m=>m.t=typeOf(m));
  B.molds.sort((a,c)=>(parseFloat(c.flight)||0)-(parseFloat(a.flight)||0)||a.mold.localeCompare(c.mold));return B;}
 const brandOf=n=>BR.find(b=>b.brand===n), moldOf=()=>S.brand&&S.mold&&brandOf(S.brand)&&brandOf(S.brand).molds.find(m=>m.mold===S.mold);

@@ -234,7 +234,7 @@ function card(m){const u=usedFor(m.mold),ph=m.photos,more=ph.length-4;
  return '<button type="button" class="card" data-mold="'+esc(m.mold)+'">'+
   (u.length?'<span class="badge used">🥏 '+u.length+' used</span>':'')+(m.isNew?'<span class="badge new">NEW</span>':'')+
   '<span class="ph">'+(ph[0]?'<img loading="lazy" src="'+esc(ph[0])+'" alt="">':blank(m.mold))+'</span>'+
-  '<span class="info">'+flightBoxes(m.flight)+'<span class="meta">'+esc(short(S.brand))+' | '+esc(TLAB[m.t].replace(/s$/,""))+'</span><span class="nm">'+esc(m.mold)+'</span>'+
+  '<span class="info">'+flightBoxes(m.flight)+'<span class="meta">'+esc(TLAB[m.t].replace(/s$/,""))+'</span><span class="nm">'+esc(m.mold)+'</span>'+
   (ph.length>1?'<span class="dots">'+ph.slice(0,4).map(p=>'<img loading="lazy" src="'+esc(p)+'" alt="">').join("")+(more>0?'<span>+'+more+'</span>':'')+'</span>':'')+
   '</span></button>';}
 function render(scroll){crumbs();let h="";const q=S.q.trim().toLowerCase();

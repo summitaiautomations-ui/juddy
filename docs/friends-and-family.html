@@ -165,7 +165,7 @@
     <div class="lab">Meet at</div>
     <div class="chips" id="meet"></div>
     <input class="txt" id="meetOther" placeholder="Where?" hidden style="margin-top:8px">
-    <div class="lab">🐾 Tip the Humane Society?</div>
+    <div class="lab">🐾 Tip <a href="https://www.animalhumanesociety.org/" target="_blank" rel="noopener" style="color:inherit">Animal Humane Society</a>, Coon Rapids?</div>
     <div class="chips paw" id="paw"></div>
     <div class="lab">Name</div>
     <input class="txt" id="nm" autocomplete="name">
@@ -308,7 +308,7 @@ function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");cle
 function message(){const lines=LIST.map(i=>"• "+(i.qty>1?i.qty+"x ":"")+i.title+(i.sub?" — "+i.sub:""));
  const where=O.meet==="Somewhere else"?(O.meetOther||"somewhere else"):O.meet;
  return "[FRIENDS & FAMILY ORDER] Hey Juddy! Here's my list:\n\n"+lines.join("\n")+
-  "\n\nMeet up: "+where+(O.paw!=="No thanks"?"\n🐾 Humane Society: "+O.paw:"")+(O.nt?"\nNotes: "+O.nt:"")+"\n\nCell: "+O.cell+(O.em?"\nEmail: "+O.em:"")+
+  "\n\nMeet up: "+where+(O.paw!=="No thanks"?"\n🐾 Animal Humane Society (Coon Rapids): "+O.paw:"")+(O.nt?"\nNotes: "+O.nt:"")+"\n\nCell: "+O.cell+(O.em?"\nEmail: "+O.em:"")+
   "\n\nCan you send me a price? — "+O.nm;}
 function open_(o){$("tray").classList.toggle("open",o);$("bg").classList.toggle("open",o);$("tray").setAttribute("aria-hidden",String(!o));}
 const fresh=()=>{D={w:"Any",color:"",qty:1,ph:0};};

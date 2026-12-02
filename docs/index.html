@@ -320,10 +320,68 @@
   .bagb span{color:var(--foam);font-size:14px;font-weight:600;}
   .bagb button{padding:10px 16px;border-radius:10px;border:0;background:var(--aqua);color:#04231b;font:800 14px var(--sans);cursor:pointer;}
   @media (prefers-reduced-motion:reduce){*{animation:none !important;} html{scroll-behavior:auto;}}
+
+  /* ---------- layout v2: header, quick buttons, rails ---------- */
+  .hdr{position:sticky;top:0;z-index:30;background:rgba(6,24,31,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .hdr-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px 16px;}
+  .hdr .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.01em;white-space:nowrap;}
+  .hdr .mark img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid rgba(223,243,241,.2);}
+  .hdr .topnav{margin:0 0 0 auto;gap:16px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;}
+  .hdr .topnav::-webkit-scrollbar{display:none;}
+  .hdr .topnav a{white-space:nowrap;}
+  .hdr .srch{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+    display:grid;place-items:center;cursor:pointer;}
+  .hdr .srch svg{width:18px;height:18px;}
+  @media (max-width:640px){.hdr-in{flex-wrap:wrap;row-gap:6px;padding:8px 12px;}.hdr .topnav{order:3;width:100%;margin:0;justify-content:flex-start;font-size:13.5px;}
+    .hdr .srch{margin-left:auto;}}
+  .hero .brandlogo{width:112px!important;height:112px!important;margin-bottom:6px!important;}
+  .hero h1{font-size:clamp(40px,9vw,84px);}
+  .quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:520px;margin-top:6px;}
+  .quick button{padding:13px 10px;border-radius:12px;border:1px solid rgba(200,242,238,.28);background:rgba(255,255,255,.06);color:var(--ink);
+    font:inherit;font-weight:800;font-size:15px;letter-spacing:.02em;cursor:pointer;transition:background .15s,transform .15s;}
+  .quick button:hover{background:rgba(58,214,214,.16);transform:translateY(-1px);}
+  .quick button small{display:block;font-weight:600;font-size:12px;color:var(--muted);letter-spacing:0;}
+  @media (min-width:760px){.quick{grid-template-columns:repeat(4,minmax(0,1fr));max-width:720px;}}
+  .rails{max-width:1200px;margin:0 auto;padding:8px 0 4px;}
+  .rail{margin:18px 0 6px;}
+  .railhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 16px;margin-bottom:10px;}
+  .railhead h2{margin:0;font-size:clamp(19px,2.6vw,24px);letter-spacing:-.01em;}
+  .railhead button{background:none;border:0;color:var(--aqua);font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;}
+  .track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 10px;scrollbar-width:thin;}
+  .mini{flex:0 0 150px;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    text-align:left;color:var(--ink);font:inherit;padding:0;cursor:pointer;transition:transform .15s,border-color .15s;}
+  .mini:hover{transform:translateY(-2px);border-color:var(--aqua-deep);}
+  .mini .ph{aspect-ratio:1;background:#0a1c23;display:block;width:100%;object-fit:cover;}
+  .mini .mb{padding:8px 10px 10px;display:block;}
+  .mini .mt{display:block;font-weight:750;font-size:13.5px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .mini .ms{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .mini .mp{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;font-weight:800;color:var(--aqua);}
+  .mini .mp i{font-style:normal;font-weight:600;font-size:11.5px;color:var(--faint);}
+  @media (min-width:760px){.mini{flex-basis:180px;}}
+  .types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 16px;}
+  .types button{padding:16px 12px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel2),var(--panel));
+    color:var(--ink);font:inherit;font-weight:800;font-size:16px;text-align:left;cursor:pointer;}
+  .types button small{display:block;color:var(--muted);font-weight:600;font-size:12.5px;}
+  .types button:hover{border-color:var(--aqua-deep);}
+  @media (min-width:760px){.types{grid-template-columns:repeat(4,minmax(0,1fr));}}
+  .shopbar{top:54px;}
+  .hero .impact{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 8px!important;width:100%;max-width:520px;}
+  .hero .impact[hidden]{display:none!important;}
+  .hero .impact .istat{padding:0!important;margin:0!important;border:0!important;background:none!important;}
+  .hero .impact .iico{display:none!important;}
+  .hero .impact .inum{font-size:24px!important;line-height:1.1!important;}
+  .hero .impact .ilab{font-size:10.5px!important;letter-spacing:.06em!important;line-height:1.25!important;}
 </style>
 </head>
 <body>
 <p class="shipping-top"><strong>Free standard shipping on orders $45+</strong></p>
+<header class="hdr"><!-- layout:v2 -->
+  <div class="hdr-in">
+    <a class="mark" href="./"><img src="logo.jpg" alt="">Disc Diver</a>
+    <nav class="topnav"><a href="#shop">🥏 Shop</a><a href="stories.html">💬 Stories</a><a href="wishlist.html">🔎 Request</a></nav>
+    <button class="srch" type="button" id="srchBtn" aria-label="Search discs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  </div>
+</header>
 
 
 <section class="hero">
@@ -333,24 +391,19 @@
     <img class="brandlogo" src="logo.jpg" alt="Disc Diver — Swamp Retrieval Specialists" style="width:180px;height:180px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 16px;box-shadow:0 10px 34px rgba(0,0,0,.5);border:3px solid rgba(223,243,241,.18)">
     <p class="eyebrow">Lost &middot; Recovered &middot; Reborn</p>
     <h1>Disc Diver</h1>
-    <p class="lede">We dive muddy swamps and lakes all over the Midwest to bring lost discs back to life &mdash; cleaned up and ready to fly. Grab one below.</p>
-    <div class="socials"><a class="soc youtube primary" href="https://youtube.com/@funny_juddy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg><span>YouTube</span></a><a class="soc tiktok " href="https://www.tiktok.com/@disc_diver" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16.6 5.8a4.3 4.3 0 0 1-2.5-3.8h-3.2v13.1a2.5 2.5 0 1 1-2.5-2.5c.26 0 .5.04.74.11V9.5a5.9 5.9 0 0 0-.74-.05 5.7 5.7 0 1 0 5.7 5.7V8.9a7.4 7.4 0 0 0 4.3 1.38V7.06a4.3 4.3 0 0 1-1.8-1.26z"/></svg><span>TikTok</span></a><a class="soc instagram " href="https://instagram.com/funny_juddy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.4.36 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.4.17-1 .36-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.17-.4-.36-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.4-.17 1-.36 2.2-.42C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.07-1.1.05-1.7.24-2.1.4-.5.2-.9.44-1.3.84-.4.4-.64.8-.84 1.3-.16.4-.35 1-.4 2.1C2.6 9.7 2.6 10.1 2.6 12s0 2.3.06 3.5c.05 1.1.24 1.7.4 2.1.2.5.44.9.84 1.3.4.4.8.64 1.3.84.4.16 1 .35 2.1.4 1.2.06 1.6.07 4.7.07s3.5 0 4.7-.07c1.1-.05 1.7-.24 2.1-.4.5-.2.9-.44 1.3-.84.4-.4.64-.8.84-1.3.16-.4.35-1 .4-2.1.06-1.2.07-1.6.07-3.5s0-2.3-.07-3.5c-.05-1.1-.24-1.7-.4-2.1a3.5 3.5 0 0 0-.84-1.3 3.5 3.5 0 0 0-1.3-.84c-.4-.16-1-.35-2.1-.4C15.5 4 15.1 4 12 4zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 1.8a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2zm5.1-.3a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z"/></svg><span>Instagram</span></a><a class="soc facebook " href="https://facebook.com/juddy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.5-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg><span>Facebook</span></a></div>
-    <nav class="topnav"><a href="#shop">🥏 Shop</a><a href="stories.html">💬 Reunited stories</a><a href="wishlist.html">🔎 Request a disc</a></nav>
+    <p class="lede">We dive muddy swamps and lakes all over the Midwest to bring lost discs back to life &mdash; cleaned up and ready to fly.</p>
+    <div class="quick">
+      <button type="button" data-quick="new">✨ New arrivals<small>fresh from the water</small></button>
+      <button type="button" data-quick="glow">🌙 Glow<small>light it up</small></button>
+      <button type="button" data-quick="cheap">💸 Under $10<small>bag fillers</small></button>
+      <button type="button" data-quick="factory">🏭 Factory new<small>never thrown</small></button>
+    </div>
     <div class="impact" id="impact" hidden></div>
     <a class="hero-testi" id="heroTesti" href="stories.html" hidden>💬 Real disc‑return stories from happy owners →</a>
   </div>
 </section>
 
-<section class="vidsec">
-  <h2>Watch a dive 🤿</h2>
-  <p>Every disc here came off a lake bottom &mdash; here's how.</p>
-  <div class="vidwrap">
-    <iframe src="https://www.youtube-nocookie.com/embed/T11HPUI5IfA" title="Disc Diver — a dive"
-      loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  </div>
-  <a class="vidmore" href="https://youtube.com/@funny_juddy" target="_blank" rel="noopener">More dives on YouTube →</a>
-</section>
+<section class="rails" id="rails" aria-label="Featured discs"></section>
 
 <div class="shopbar" id="shop">
   <div class="shopbar-in">
@@ -370,6 +423,7 @@
       <option value="new">✨ New Arrivals only</option>
       <option value="factory">🏭 Factory new only</option>
       <option value="glow">🌙 Glow discs only</option>
+      <option value="cheap">💸 Under $10</option>
     </select>
     <select id="sortSel" aria-label="Sort discs">
       <option value="featured">Sort: Featured</option>
@@ -426,6 +480,17 @@
   </div>
   <div class="testi-grid" id="testiGrid"></div>
   <a class="more" href="stories.html">Read all the reunited stories →</a>
+</section>
+
+<section class="vidsec">
+  <h2>Watch a dive 🤿</h2>
+  <p>Every disc here came off a lake bottom &mdash; here's how.</p>
+  <div class="vidwrap">
+    <iframe src="https://www.youtube-nocookie.com/embed/T11HPUI5IfA" title="Disc Diver — a dive"
+      loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <a class="vidmore" href="https://youtube.com/@funny_juddy" target="_blank" rel="noopener">More dives on YouTube →</a>
 </section>
 
 <section class="cta">
@@ -519,7 +584,7 @@ function drawFilters(){
   bs.map(b=>'<option value="'+b+'"'+(b===BRAND?" selected":"")+'>'+b+'</option>').join("");}
 function draw(f){const q=(f||"").trim().toLowerCase().replace(/^#/,"");const qNum=(q&&[...q].every(c=>c>='0'&&c<='9'))?String(parseInt(q,10)):null;const match=d=>!q?true:(qNum!==null?String(parseInt(d.id,10))===qNum:[d.brand,d.mold,d.plastic,d.color,d.notes,d.id].join(" ").toLowerCase().includes(q));
  // sold/missing/removed discs are hidden from the storefront entirely; claimed ones show as "On hold"
- const list=NORM.filter(d=>!HIDE.has(d.status)&&(BRAND==="all"||d.brand===BRAND)&&(TYPE==="all"||catOf(d)===TYPE)&&(SHOW==="all"||(SHOW==="new"?NEW_ARRIVAL.has(d.id):SHOW==="glow"?isGlow(d):isFactory(d)))&&match(d));
+ const list=NORM.filter(d=>!HIDE.has(d.status)&&(BRAND==="all"||d.brand===BRAND)&&(TYPE==="all"||catOf(d)===TYPE)&&(SHOW==="all"||(SHOW==="new"?NEW_ARRIVAL.has(d.id):SHOW==="glow"?isGlow(d):SHOW==="cheap"?(parseFloat(d.price_usd)||99)<=10:isFactory(d)))&&match(d));
  const held=d=>d.status==="claimed";
  const byPrice=(a,b)=>(parseFloat(b.price_usd)||0)-(parseFloat(a.price_usd)||0);
  const order=CATS.map(c=>c[0]).concat("Other"),groups={},sold=[];
@@ -540,7 +605,7 @@ function draw(f){const q=(f||"").trim().toLowerCase().replace(/^#/,"");const qNu
 async function load(){try{
  const r=await fetch(CSV_URL+"?t="+Date.now());if(!r.ok)throw new Error("HTTP "+r.status);
  NORM=objs(parseCSV(await r.text())).map(d=>({...d,status:(d.status||"available").toLowerCase()}));
- stats();drawFilters();draw(document.getElementById("q").value);pruneCart();renderCart();drawChart();factoryBar();
+ stats();drawFilters();draw(document.getElementById("q").value);pruneCart();renderCart();drawChart();factoryBar();if(window.renderRails)renderRails();
 }catch(e){document.getElementById("grid").innerHTML='<div class="empty">Could not load discs ('+e.message+'). Refresh to retry.</div>';}}
 document.getElementById("q").addEventListener("input",e=>{draw(e.target.value);drawChart();});
 document.getElementById("typeSel").addEventListener("change",e=>{TYPE=e.target.value;draw(document.getElementById("q").value);drawChart();});
@@ -718,5 +783,37 @@ try{if(localStorage.getItem("dd_ff_seen")){const n=JSON.parse(localStorage.getIt
  a.textContent="👋 Friends & Family"+(n?" ("+n+")":"");a.style.cssText="color:#3ad6d6;font-weight:800";
  const nav=document.querySelector(".topnav")||document.querySelector(".nav-in");
  const first=nav.querySelector(".topnav a, .nav-in .l");nav.insertBefore(a,first);}}catch(_){}</script>
+
+<script>/* layout v2: quick buttons, rails, type tiles */
+(function(){
+const $=id=>document.getElementById(id);
+const cheap=d=>(parseFloat(d.price_usd)||99)<=10;
+const avail=()=>NORM.filter(d=>d.status==="available"&&d.photo_url);
+function go(show,type){SHOW=show||"all";TYPE=type||"all";$("showSel").value=SHOW;$("typeSel").value=TYPE;$("q").value="";
+ draw("");drawChart();$("shop").scrollIntoView({behavior:"smooth"});}
+function mini(d){const f=parseFlight(d);
+ return '<button type="button" class="mini" data-pick="'+d.id+'"><img class="ph" loading="lazy" src="'+d.photo_url+'" alt="">'+
+  '<span class="mb"><span class="mt">'+titleOf(d).replace(/^unknown\s+/i,"")+'</span><span class="ms">'+(d.plastic&&d.plastic!=="unknown"?cap(d.plastic):"&nbsp;")+'</span>'+
+  '<span class="mp">$'+(d.price_usd||"?")+(f?'<i>'+f.join(" | ")+'</i>':'')+'</span></span></button>';}
+function rail(title,list,show){if(!list.length)return "";
+ return '<div class="rail"><div class="railhead"><h2>'+title+'</h2><button type="button" data-viewall="'+show+'">View all '+list.length+' →</button></div>'+
+  '<div class="track">'+list.slice(0,14).map(mini).join("")+'</div></div>';}
+window.renderRails=function(){const el=$("rails");if(!el||typeof NORM==="undefined"||!NORM.length)return;const a=avail();
+ const byNew=a.filter(d=>NEW_ARRIVAL.has(d.id)).sort((x,y)=>(+y.id||0)-(+x.id||0));
+ const glow=a.filter(isGlow), low=a.filter(cheap).sort((x,y)=>(parseFloat(x.price_usd)||0)-(parseFloat(y.price_usd)||0));
+ const counts={};a.forEach(d=>{const c=catOf(d);counts[c]=(counts[c]||0)+1;});
+ const T=[["Distance Drivers","🚀"],["Fairway Drivers","🎯"],["Midranges","🛶"],["Putters & Approach","🕳️"]];
+ el.innerHTML=rail("Just pulled from the water",byNew,"new")+rail("🌙 Glow discs",glow,"glow")+rail("💸 Under $10",low,"cheap")+
+  '<div class="rail"><div class="railhead"><h2>Shop by type</h2></div><div class="types">'+
+  T.map(([t,e])=>'<button type="button" data-type="'+t+'">'+e+' '+t+'<small>'+(counts[t]||0)+' in stock</small></button>').join("")+'</div></div>';};
+document.addEventListener("click",e=>{let b;
+ if(b=e.target.closest("[data-quick]"))return go(b.dataset.quick);
+ if(b=e.target.closest("[data-viewall]"))return go(b.dataset.viewall);
+ if(b=e.target.closest("[data-type]"))return go("all",b.dataset.type);
+ if(b=e.target.closest("[data-pick]")){SHOW="all";TYPE="all";$("showSel").value="all";$("typeSel").value="all";
+  $("q").value="#"+b.dataset.pick;draw($("q").value);drawChart();$("shop").scrollIntoView({behavior:"smooth"});return;}
+ if(e.target.closest("#srchBtn")){$("shop").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("q").focus({preventScroll:true}),350);}});
+})();
+</script>
 </body>
 </html>

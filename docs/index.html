@@ -221,6 +221,81 @@
     -webkit-background-clip:text;background-clip:text;color:transparent;}
   .ilab{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--foam);opacity:.82;margin-top:5px;text-align:center;}
   footer{padding:26px 20px 46px;text-align:center;color:var(--faint);font-size:12.5px;}
+
+  .factorybanner{position:absolute;left:0;right:0;bottom:0;z-index:2;background:linear-gradient(90deg,#e9fbff,#9ff0f0);
+    color:#03313a;font-size:10.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;text-align:center;padding:5px 6px;
+    box-shadow:0 -2px 10px rgba(0,0,0,.25);border-top:1px solid rgba(255,255,255,.6);}
+  .factorybar .inner{background:linear-gradient(90deg,#e9fbff,#9ff0f0);cursor:pointer;border:0;width:100%;font-family:inherit;}
+  .factorybar .inner:hover{filter:brightness(1.04);}
+  /* ---------- CART ---------- */
+  .claim.incart{background:transparent;color:var(--aqua);}
+  .solo{display:block;text-align:center;margin-top:6px;font-size:12px;color:var(--faint);text-decoration:none;}
+  .solo:hover{color:var(--aqua);text-decoration:underline;}
+  #cartFab{position:fixed;right:18px;bottom:18px;z-index:900;display:none;align-items:center;gap:10px;
+    padding:14px 20px;border-radius:999px;border:0;background:var(--aqua);color:#04231b;font:800 16px var(--sans);
+    box-shadow:0 10px 30px rgba(58,214,214,.45),0 4px 14px rgba(0,0,0,.4);cursor:pointer;}
+  #cartFab.show{display:inline-flex;}
+  #cartFab .cnt{background:#04231b;color:var(--aqua);border-radius:999px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:0 7px;}
+  #cartFab.bump{animation:bump .35s ease;}
+  @keyframes bump{50%{transform:scale(1.12)}}
+  #cartBg{position:fixed;inset:0;background:rgba(2,10,14,.6);z-index:950;display:none;}
+  #cartBg.open{display:block;}
+  #cart{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:960;background:#0b1d25;border-left:1px solid var(--line);
+    transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;}
+  #cart.open{transform:none;}
+  .chead{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line);}
+  .chead h3{margin:0;font-size:20px;font-weight:800;}
+  .chead button{background:none;border:0;color:var(--muted);font-size:30px;line-height:1;cursor:pointer;}
+  .clist{flex:1;overflow:auto;padding:8px 20px;}
+  .citem{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);}
+  .citem img{width:56px;height:56px;object-fit:contain;background:#eef0f2;border-radius:10px;flex:none;}
+  .citem .cn{flex:1;font-size:14px;font-weight:700;line-height:1.3;}
+  .citem .cn small{display:block;color:var(--faint);font-weight:600;}
+  .citem .cp{font-weight:800;color:var(--aqua);}
+  .citem .rm{background:none;border:0;color:var(--faint);font-size:20px;cursor:pointer;padding:4px;}
+  .citem .rm:hover{color:#f2766b;}
+  .cfoot{padding:16px 20px 20px;border-top:1px solid var(--line);background:#0e2129;}
+  .prog{font-size:13px;color:var(--foam);margin-bottom:6px;font-weight:600;}
+  .pbar{height:7px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:12px;}
+  .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--aqua-deep),var(--aqua));transition:width .3s ease;}
+  .trow{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin:3px 0;}
+  .trow.disc{color:#7fe3a8;}
+  .trow.tot{font-size:19px;font-weight:800;color:var(--ink);margin-top:8px;}
+  .cfoot input,.cfoot textarea{width:100%;margin-top:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--ink);font:14px var(--sans);}
+  .cfoot textarea{resize:vertical;min-height:62px;}
+  .cfoot .claim{margin-top:12px;font-size:16px;padding:14px;}
+  .paysec{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);}
+  .paysec .pl{font-size:12px;color:var(--faint);text-align:center;margin-bottom:8px;}
+  .payrow{display:flex;gap:8px;}
+  .pay{flex:1;text-align:center;padding:11px;border-radius:10px;font-weight:800;font-size:14px;text-decoration:none;color:#fff;}
+  .pay.venmo{background:#008cff;} .pay.paypal{background:#ffc439;color:#003087;}
+  .cempty{color:var(--muted);text-align:center;padding:50px 10px;}
+  /* ---------- FLIGHT CHART ---------- */
+  #fcToggle{padding:11px 15px;border-radius:11px;border:1px solid var(--aqua);background:rgba(58,214,214,.1);color:var(--aqua);
+    font:700 14.5px var(--sans);cursor:pointer;}
+  #fcToggle[aria-expanded="true"]{background:var(--aqua);color:#04231b;}
+  .fcsec{max-width:1180px;margin:18px auto 0;padding:0 20px;}
+  .fcbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;}
+  .fchead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px;}
+  .fchead h2{margin:0;font-size:20px;font-weight:800;}
+  .fchead p{margin:0;color:var(--muted);font-size:13px;flex-basis:100%;}
+  .fclegend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);}
+  .fclegend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;}
+  #fc{width:100%;height:auto;display:block;touch-action:manipulation;}
+  #fc .dot{cursor:pointer;stroke:#081820;stroke-width:1.5;transition:r .12s ease;}
+  #fc .dot:hover,#fc .dot.sel{stroke:#fff;stroke-width:2.5;}
+  .fcpick{display:none;gap:14px;align-items:center;margin-top:12px;padding:12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);}
+  .fcpick.show{display:flex;}
+  .fcpick img{width:84px;height:84px;object-fit:contain;background:#eef0f2;border-radius:10px;flex:none;}
+  .fcpick .fpi{flex:1;min-width:0;}
+  .fcpick .fpt{font-weight:800;}
+  .fcpick .fpf{color:var(--muted);font-size:13px;margin:2px 0 8px;}
+  .fcpick .claim{display:inline-flex;margin:0;}
+  .bagb{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;
+    padding:14px;border-radius:12px;background:linear-gradient(90deg,rgba(58,214,214,.12),rgba(58,214,214,.04));border:1px dashed var(--aqua-deep);}
+  .bagb span{color:var(--foam);font-size:14px;font-weight:600;}
+  .bagb button{padding:10px 16px;border-radius:10px;border:0;background:var(--aqua);color:#04231b;font:800 14px var(--sans);cursor:pointer;}
   @media (prefers-reduced-motion:reduce){*{animation:none !important;} html{scroll-behavior:auto;}}
 </style>
 </head>
@@ -269,6 +344,7 @@
     <select id="showSel" aria-label="Show new arrivals only">
       <option value="all">Show: All discs</option>
       <option value="new">✨ New Arrivals only</option>
+      <option value="factory">🏭 Factory new only</option>
     </select>
     <select id="sortSel" aria-label="Sort discs">
       <option value="featured">Sort: Featured</option>
@@ -276,13 +352,32 @@
       <option value="priceDesc">Price: High to Low</option>
       <option value="cond">Best condition</option>
     </select>
+    <button id="fcToggle" type="button" aria-expanded="false" aria-controls="fcsec">📈 Flight chart</button>
     <input id="q" type="search" placeholder="Search mold, brand, plastic, color, stamp&hellip;" autocomplete="off" aria-label="Search discs">
   </div>
 </div>
+<div class="bundlebar factorybar" id="factoryBar" hidden><button type="button" class="inner" id="factoryBtn">🏭 Fresh from the factory &mdash; <b id="factoryN">0</b>&nbsp;brand‑new, never‑thrown discs <span class="sub">&middot; tap to see them</span></button></div>
 <div class="bundlebar shipping-offer"><div class="inner"><strong>Free standard shipping on orders $45+</strong></div></div>
 <div class="bundlebar" style="margin-top:8px"><div class="inner">💸 Spend <b>$60</b> &mdash; take <b>$5 off</b> &amp; shipping&rsquo;s on me <span class="sub">&middot; any combo of discs</span></div></div>
-<p class="shipnote">👋 Tap <b>I want this disc!</b> on any card to text me (<b>612-203-9883</b>) &mdash; no checkout, no account. &middot; 🌍 <b>International orders</b> welcome &mdash; text me and I&rsquo;ll send a custom shipping quote.</p>
+<p class="shipnote">🛒 Tap <b>Add to cart</b> on as many discs as you want, then send me the whole order in one text (<b>612-203-9883</b>) &mdash; no account needed.</p>
+<section class="fcsec" id="fcsec" hidden>
+  <div class="fcbox">
+    <div class="fchead"><h2>Browse by flight 🥏</h2>
+      <div class="fclegend"><span><i style="background:#ff8a5c"></i>Distance</span><span><i style="background:#ffd166"></i>Fairway</span><span><i style="background:#7fe3a8"></i>Midrange</span><span><i style="background:#6cc4ff"></i>Putter/Approach</span></div>
+      <p>Every available disc plotted by speed and stability. Left = turns right (easier for beginners), right = fades hard left (RHBH). Tap a dot.</p></div>
+    <svg id="fc" viewBox="0 0 900 420" role="img" aria-label="Flight chart of available discs"></svg>
+    <div class="fcpick" id="fcpick"></div>
+    <div class="bagb"><span>🎒 New to disc golf? Get a 4-disc starter bag — one putter, mid, fairway &amp; driver, best value in stock.</span><button type="button" id="bagBtn">Build my bag</button></div>
+  </div>
+</section>
 <main id="grid"></main>
+<button id="cartFab" type="button" aria-label="Open cart">🛒 Cart <span class="cnt" id="cartCnt">0</span> <span id="cartSum"></span></button>
+<div id="cartBg"></div>
+<aside id="cart" aria-label="Your cart" aria-hidden="true">
+  <div class="chead"><h3>Your discs</h3><button type="button" id="cartX" aria-label="Close cart">&times;</button></div>
+  <div class="clist" id="clist"></div>
+  <div class="cfoot" id="cfoot"></div>
+</aside>
 <div id="lightbox"><button class="lbclose" aria-label="Close">&times;</button><img alt="disc enlarged"></div>
 
 <div class="contactbar">
@@ -334,6 +429,10 @@ const NEW_ARRIVAL=new Set(["528","529","530","531","532","533","534","535","536"
 const AUTOGRAPHED=new Set(["356","357","358","359","360","361","362","363","364","365","368","369"]);
 // Vintage/collectible discs — shows a gold "Vintage" badge (takes priority over New Arrival).
 const VINTAGE=new Set(["263","522"]);
+// Factory-new (never thrown, straight from the manufacturer). Auto-detected when the notes say
+// "never thrown" or "brand new"; add ids here to force the banner on, or to FACTORY_NOT to force it off.
+const FACTORY_NEW=new Set([]), FACTORY_NOT=new Set([]);
+const isFactory=d=>!AUTOGRAPHED.has(d.id)&&!FACTORY_NOT.has(d.id)&&(FACTORY_NEW.has(d.id)||/never thrown|brand new/i.test(d.notes||""));
 const COLLECTOR=new Set(["334","326","284","286","219","296","378","394","413","415","657"]);
 // Discs explicitly slotted into "Putters & Approach" — overrides the speed-based bucketer
 // (for unknown-mold discs it would drop into "Other", or 4-speed approach discs it reads as midranges).
@@ -342,20 +441,13 @@ function stats(){const av=NORM.filter(d=>d.status==="available");
  document.getElementById("stats").innerHTML=
   '<span class="stat"><span class="n">'+av.length+'</span> <span class="l">discs available for purchase</span></span>';}
 const PHONE="+16122039883", PHONE_DISP="612-203-9883", EMAIL="juddyneal@gmail.com";
+function soloHref(d){
+ const price=d.price_usd?" ($"+d.price_usd+")":"";const idp=d.id?"#"+d.id+" ":"";
+ return "sms:"+PHONE+"?&body="+encodeURIComponent("Hi Disc Diver! I'd like to buy "+idp+"the "+titleOf(d)+price+". Please ship it to me!\n\nMy name is: \nMy shipping address is: ");}
 function claimBtn(d){
- const price=d.price_usd?" ($"+d.price_usd+")":"";
- const idp=d.id?"#"+d.id+" ":"";
- const msg="Hi Disc Diver! I'd like to buy "+idp+"the "+titleOf(d)+price+". Please ship it to me!\n\nMy name is: \nMy shipping address is: ";
- const body=encodeURIComponent(msg);
- const subj=encodeURIComponent("Disc Diver — "+idp+titleOf(d));
- return '<a class="claim" href="sms:'+PHONE+'?&body='+body+'" '+
-   'title="Texts '+PHONE_DISP+'">'+
-   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>'+
-   'I want this disc!</a>'+
-   '<a class="claimemail" href="mailto:'+EMAIL+'?bcc=summitaiautomations@gmail.com&subject='+subj+'&body='+body+'" '+
-   'title="Emails '+EMAIL+' with this disc filled in">'+
-   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>'+
-   'or email me</a>';}
+ const inC=CART.has(d.id);
+ return '<button type="button" class="claim'+(inC?' incart':'')+'" data-add="'+d.id+'">'+(inC?'✓ In cart':'🛒 Add to cart')+'</button>'+
+   '<a class="solo" href="'+soloHref(d)+'">or text me about just this one</a>';}
 // pull the 4 flight numbers out of the notes ("Flight 12/5/-1/3")
 function parseFlight(d){const m=(d.notes||"").match(/flight\s+(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)/i);
  return m?[m[1],m[2],m[3],m[4]]:null;}
@@ -373,7 +465,8 @@ function card(d){const gone=d.status==="sold"||d.status==="claimed";
  const newb=(!gone&&COLLECTOR.has(d.id))?'<span class="collectorbadge">Collector</span>':
    (!gone&&VINTAGE.has(d.id))?'<span class="vintagebadge">Vintage</span>':
    (!gone&&NEW_ARRIVAL.has(d.id))?'<span class="newbadge">New Arrival</span>':"";
- const autoband=(!gone&&AUTOGRAPHED.has(d.id))?'<div class="autographbanner">Brand New &middot; Never Thrown &middot; Autographed</div>':"";
+ const autoband=(!gone&&AUTOGRAPHED.has(d.id))?'<div class="autographbanner">Brand New &middot; Never Thrown &middot; Autographed</div>':
+   (!gone&&isFactory(d))?'<div class="factorybanner">🏭 Factory New &middot; Never Thrown</div>':"";
  return '<article class="card '+(gone?"gone":"")+'"><div class="imgwrap">'+idtag+newb+stamp+img+autoband+'</div><div class="body">'+
   '<div class="title">'+titleOf(d)+(d.id?' <span class="tid">#'+d.id+'</span>':"")+'</div>'+(sub?'<div class="sub">'+sub+'</div>':"")+meter+flightBox(d)+
   '<div class="priceRow"><span class="price">$'+(d.price_usd||"?")+'</span>'+(w?'<span class="wt">'+w+'</span>':"")+'</div>'+
@@ -398,7 +491,7 @@ function drawFilters(){
   bs.map(b=>'<option value="'+b+'"'+(b===BRAND?" selected":"")+'>'+b+'</option>').join("");}
 function draw(f){const q=(f||"").trim().toLowerCase().replace(/^#/,"");const qNum=(q&&[...q].every(c=>c>='0'&&c<='9'))?String(parseInt(q,10)):null;const match=d=>!q?true:(qNum!==null?String(parseInt(d.id,10))===qNum:[d.brand,d.mold,d.plastic,d.color,d.notes,d.id].join(" ").toLowerCase().includes(q));
  // sold/missing/removed discs are hidden from the storefront entirely; claimed ones show as "On hold"
- const list=NORM.filter(d=>!HIDE.has(d.status)&&(BRAND==="all"||d.brand===BRAND)&&(TYPE==="all"||catOf(d)===TYPE)&&(SHOW==="all"||NEW_ARRIVAL.has(d.id))&&match(d));
+ const list=NORM.filter(d=>!HIDE.has(d.status)&&(BRAND==="all"||d.brand===BRAND)&&(TYPE==="all"||catOf(d)===TYPE)&&(SHOW==="all"||(SHOW==="new"?NEW_ARRIVAL.has(d.id):isFactory(d)))&&match(d));
  const held=d=>d.status==="claimed";
  const byPrice=(a,b)=>(parseFloat(b.price_usd)||0)-(parseFloat(a.price_usd)||0);
  const order=CATS.map(c=>c[0]).concat("Other"),groups={},sold=[];
@@ -419,19 +512,127 @@ function draw(f){const q=(f||"").trim().toLowerCase().replace(/^#/,"");const qNu
 async function load(){try{
  const r=await fetch(CSV_URL+"?t="+Date.now());if(!r.ok)throw new Error("HTTP "+r.status);
  NORM=objs(parseCSV(await r.text())).map(d=>({...d,status:(d.status||"available").toLowerCase()}));
- stats();drawFilters();draw(document.getElementById("q").value);
+ stats();drawFilters();draw(document.getElementById("q").value);pruneCart();renderCart();drawChart();factoryBar();
 }catch(e){document.getElementById("grid").innerHTML='<div class="empty">Could not load discs ('+e.message+'). Refresh to retry.</div>';}}
-document.getElementById("q").addEventListener("input",e=>draw(e.target.value));
-document.getElementById("typeSel").addEventListener("change",e=>{TYPE=e.target.value;draw(document.getElementById("q").value);});
-document.getElementById("brandSel").addEventListener("change",e=>{BRAND=e.target.value;draw(document.getElementById("q").value);});
+document.getElementById("q").addEventListener("input",e=>{draw(e.target.value);drawChart();});
+document.getElementById("typeSel").addEventListener("change",e=>{TYPE=e.target.value;draw(document.getElementById("q").value);drawChart();});
+document.getElementById("brandSel").addEventListener("change",e=>{BRAND=e.target.value;draw(document.getElementById("q").value);drawChart();});
 document.getElementById("sortSel").addEventListener("change",e=>{SORT=e.target.value;draw(document.getElementById("q").value);});
-document.getElementById("showSel").addEventListener("change",e=>{SHOW=e.target.value;draw(document.getElementById("q").value);});
+document.getElementById("showSel").addEventListener("change",e=>{SHOW=e.target.value;draw(document.getElementById("q").value);drawChart();});
 // --- Lightbox: click a disc photo to enlarge ---
 (function(){var lb=document.getElementById("lightbox");if(!lb)return;var lbimg=lb.querySelector("img");
  document.getElementById("grid").addEventListener("click",function(e){var img=e.target.closest(".imgwrap img");if(!img)return;lbimg.src=img.src;lbimg.alt=img.alt||"disc";lb.classList.add("open");if(img.dataset.id&&TRACK_URL){try{fetch(TRACK_URL+"?id="+encodeURIComponent(img.dataset.id),{mode:"no-cors"});}catch(_){}}});
  lb.addEventListener("click",function(){lb.classList.remove("open");});
  document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("open");});
 })();
+
+/* ── Cart ────────────────────────────────────────────────────────
+   Pricing rules (match the banners): $45+ = free standard shipping;
+   $60+ = $5 off AND free shipping. Set VENMO / PAYPAL to your handle
+   (no @) to show pay-now buttons in the cart; null hides them. */
+const FREE_SHIP=45, DEAL_AT=60, DEAL_OFF=5;
+const VENMO=null, PAYPAL=null;
+let CART=new Set();
+try{CART=new Set(JSON.parse(localStorage.getItem("dd_cart")||"[]"));}catch(_){}
+function saveCart(){try{localStorage.setItem("dd_cart",JSON.stringify([...CART]));}catch(_){}}
+const byId=id=>NORM.find(d=>d.id===id);
+function pruneCart(){let ch=false;for(const id of [...CART]){const d=byId(id);if(!d||d.status!=="available"){CART.delete(id);ch=true;}}if(ch)saveCart();}
+function totals(){const items=[...CART].map(byId).filter(Boolean);
+ const sub=items.reduce((a,d)=>a+(parseFloat(d.price_usd)||0),0);
+ const off=sub>=DEAL_AT?DEAL_OFF:0;return{items,sub,off,total:sub-off,free:sub>=FREE_SHIP};}
+const money=n=>"$"+(Math.round(n*100)/100).toFixed(n%1?2:0);
+function orderText(t,name,addr){
+ return "Hi Disc Diver! I'd like to order these "+t.items.length+" disc"+(t.items.length>1?"s":"")+":\n"+
+  t.items.map(d=>"• #"+d.id+" "+titleOf(d)+" — $"+d.price_usd).join("\n")+
+  "\n\nSubtotal: "+money(t.sub)+(t.off?"\n$60+ deal: -"+money(t.off):"")+
+  "\nShipping: "+(t.free?"FREE":"please quote me")+"\nTotal: "+money(t.total)+(t.free?"":" + shipping")+
+  "\n\nMy name is: "+(name||"")+"\nShip to: "+(addr||"");}
+function renderCart(){
+ const t=totals(),n=t.items.length;
+ const fab=document.getElementById("cartFab");fab.classList.toggle("show",n>0);
+ document.getElementById("cartCnt").textContent=n;document.getElementById("cartSum").textContent=n?"· "+money(t.total):"";
+ const L=document.getElementById("clist"),F=document.getElementById("cfoot");
+ if(!n){L.innerHTML='<div class="cempty">Your cart is empty.<br>Tap <b>Add to cart</b> on any disc.</div>';F.innerHTML="";return;}
+ L.innerHTML=t.items.map(d=>'<div class="citem">'+(d.photo_url?'<img src="'+d.photo_url+'" alt="">':'')+
+  '<div class="cn">'+titleOf(d)+'<small>#'+d.id+(weightOf(d)?' · '+weightOf(d):'')+'</small></div><span class="cp">$'+d.price_usd+'</span>'+
+  '<button class="rm" type="button" data-rm="'+d.id+'" aria-label="Remove">&times;</button></div>').join("");
+ const goal=t.sub<FREE_SHIP?FREE_SHIP:DEAL_AT, pct=Math.min(100,t.sub/goal*100);
+ const msg=t.sub<FREE_SHIP?"Add <b>"+money(FREE_SHIP-t.sub)+"</b> more for FREE shipping 🚚"
+   :t.sub<DEAL_AT?"Free shipping unlocked ✅ — add <b>"+money(DEAL_AT-t.sub)+"</b> more for $5 off"
+   :"🎉 Free shipping + $5 off unlocked!";
+ const nm=F.querySelector("#cName")?F.querySelector("#cName").value:"", ad=F.querySelector("#cAddr")?F.querySelector("#cAddr").value:"";
+ const pay=(VENMO||PAYPAL)?'<div class="paysec"><div class="pl">Ready to pay? (I\'ll confirm shipping first if it\'s not free)</div><div class="payrow">'+
+   (VENMO?'<a class="pay venmo" target="_blank" rel="noopener" href="https://venmo.com/'+VENMO+'?txn=pay&amount='+t.total.toFixed(2)+'&note='+encodeURIComponent("Disc Diver #"+t.items.map(d=>d.id).join(" #"))+'">Venmo '+money(t.total)+'</a>':'')+
+   (PAYPAL?'<a class="pay paypal" target="_blank" rel="noopener" href="https://paypal.me/'+PAYPAL+'/'+t.total.toFixed(2)+'">PayPal '+money(t.total)+'</a>':'')+
+   '</div></div>':'';
+ F.innerHTML='<div class="prog">'+msg+'</div><div class="pbar"><i style="width:'+pct+'%"></i></div>'+
+  '<div class="trow"><span>Subtotal ('+n+' disc'+(n>1?'s':'')+')</span><span>'+money(t.sub)+'</span></div>'+
+  (t.off?'<div class="trow disc"><span>$60+ deal</span><span>-'+money(t.off)+'</span></div>':'')+
+  '<div class="trow"><span>Shipping</span><span>'+(t.free?'FREE':'quoted by text')+'</span></div>'+
+  '<div class="trow tot"><span>Total</span><span>'+money(t.total)+(t.free?'':' + ship')+'</span></div>'+
+  '<input id="cName" placeholder="Your name" autocomplete="name" value="'+nm.replace(/"/g,"&quot;")+'">'+
+  '<textarea id="cAddr" placeholder="Shipping address" autocomplete="street-address">'+ad.replace(/</g,"&lt;")+'</textarea>'+
+  '<a class="claim" id="sendText" href="#">💬 Text my order to Juddy</a>'+
+  '<a class="claimemail" id="sendEmail" href="#">or email it instead</a>'+pay;}
+function syncCardBtns(){document.querySelectorAll("[data-add]").forEach(b=>{const on=CART.has(b.dataset.add);
+ b.classList.toggle("incart",on);b.textContent=on?"✓ In cart":"🛒 Add to cart";});}
+function toggleCart(id){if(CART.has(id))CART.delete(id);else{CART.add(id);const f=document.getElementById("cartFab");f.classList.remove("bump");void f.offsetWidth;f.classList.add("bump");}
+ saveCart();renderCart();syncCardBtns();}
+function openCart(o){document.getElementById("cart").classList.toggle("open",o);document.getElementById("cartBg").classList.toggle("open",o);
+ document.getElementById("cart").setAttribute("aria-hidden",o?"false":"true");}
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-add]");if(a){e.preventDefault();toggleCart(a.dataset.add);return;}
+ const r=e.target.closest("[data-rm]");if(r){toggleCart(r.dataset.rm);return;}
+ if(e.target.closest("#cartFab")){openCart(true);return;}
+ if(e.target.closest("#cartX")||e.target.id==="cartBg"){openCart(false);return;}
+ const s=e.target.closest("#sendText,#sendEmail");if(s){
+  const body=orderText(totals(),document.getElementById("cName").value.trim(),document.getElementById("cAddr").value.trim());
+  s.href=s.id==="sendText"?"sms:"+PHONE+"?&body="+encodeURIComponent(body)
+   :"mailto:"+EMAIL+"?bcc=summitaiautomations@gmail.com&subject="+encodeURIComponent("Disc Diver order — "+totals().items.length+" discs")+"&body="+encodeURIComponent(body);}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")openCart(false);});
+renderCart();
+
+/* ── Flight chart + starter bag ─────────────────────────────────── */
+const CAT_COLOR={"Distance Drivers":"#ff8a5c","Fairway Drivers":"#ffd166","Midranges":"#7fe3a8","Putters & Approach":"#6cc4ff","Other":"#9fc0c2"};
+function chartList(){const q=(document.getElementById("q").value||"").trim().toLowerCase();
+ return NORM.filter(d=>d.status==="available"&&parseFlight(d)&&(BRAND==="all"||d.brand===BRAND)&&(TYPE==="all"||catOf(d)===TYPE)&&(SHOW==="all"||(SHOW==="new"?NEW_ARRIVAL.has(d.id):isFactory(d)))&&
+  (!q||[d.brand,d.mold,d.plastic,d.color,d.notes,d.id].join(" ").toLowerCase().includes(q.replace(/^#/,""))));}
+function drawChart(){const svg=document.getElementById("fc");if(!svg||document.getElementById("fcsec").hidden)return;
+ const W=900,H=420,P={l:54,r:20,t:18,b:46};const xs=[-5,6],ys=[0,15];
+ const X=v=>P.l+(v-xs[0])/(xs[1]-xs[0])*(W-P.l-P.r), Y=v=>H-P.b-(v-ys[0])/(ys[1]-ys[0])*(H-P.t-P.b);
+ let g='';
+ for(let v=xs[0];v<=xs[1];v++)g+='<line x1="'+X(v)+'" x2="'+X(v)+'" y1="'+P.t+'" y2="'+(H-P.b)+'" stroke="#1d3b44" stroke-width="'+(v===0?1.6:.6)+'"/>';
+ for(let v=0;v<=ys[1];v+=3)g+='<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#1d3b44" stroke-width=".6"/><text x="'+(P.l-10)+'" y="'+(Y(v)+4)+'" fill="#6f9497" font-size="12" text-anchor="end">'+v+'</text>';
+ g+='<text x="'+(P.l)+'" y="'+(H-14)+'" fill="#9fc0c2" font-size="13" font-weight="700">← Understable (turns right)</text>';
+ g+='<text x="'+(W-P.r)+'" y="'+(H-14)+'" fill="#9fc0c2" font-size="13" font-weight="700" text-anchor="end">Overstable (fades left) →</text>';
+ g+='<text x="'+X(0)+'" y="'+(H-14)+'" fill="#6f9497" font-size="12" text-anchor="middle">neutral</text>';
+ g+='<text transform="translate(16 '+((H-P.b+P.t)/2)+') rotate(-90)" fill="#9fc0c2" font-size="13" font-weight="700" text-anchor="middle">Speed</text>';
+ const list=chartList();
+ const h=s=>{let x=0;for(const c of String(s))x=(x*31+c.charCodeAt(0))%997;return x/997-.5;};
+ g+=list.map(d=>{const f=parseFlight(d).map(Number);const st=f[2]+f[3];
+  return '<circle class="dot" data-id="'+d.id+'" cx="'+(X(st)+h(d.id)*22).toFixed(1)+'" cy="'+(Y(f[0])+h(d.id+"y")*16).toFixed(1)+'" r="7" fill="'+CAT_COLOR[catOf(d)]+'"><title>#'+d.id+' '+titleOf(d)+' — $'+d.price_usd+' ('+f.join("/")+')</title></circle>';}).join("");
+ if(!list.length)g+='<text x="'+W/2+'" y="'+H/2+'" fill="#9fc0c2" font-size="15" text-anchor="middle">No discs with flight numbers match these filters.</text>';
+ svg.innerHTML=g;}
+function pickDisc(id){const d=byId(id);if(!d)return;const f=parseFlight(d);
+ document.querySelectorAll("#fc .dot").forEach(c=>c.classList.toggle("sel",c.dataset.id===id));
+ const el=document.getElementById("fcpick");el.classList.add("show");
+ el.innerHTML=(d.photo_url?'<img src="'+d.photo_url+'" alt="">':'')+'<div class="fpi"><div class="fpt">'+titleOf(d)+' <span style="color:var(--aqua)">#'+d.id+'</span></div>'+
+  '<div class="fpf">'+f.join(" / ")+' · '+(d.condition?d.condition+'/10 · ':'')+(weightOf(d)||'')+' · <b style="color:var(--aqua)">$'+d.price_usd+'</b></div>'+claimBtn(d)+'</div>';}
+document.getElementById("fc").addEventListener("click",e=>{const c=e.target.closest(".dot");if(c)pickDisc(c.dataset.id);});
+document.getElementById("fcToggle").addEventListener("click",e=>{const sec=document.getElementById("fcsec");sec.hidden=!sec.hidden;
+ e.currentTarget.setAttribute("aria-expanded",String(!sec.hidden));if(!sec.hidden){drawChart();sec.scrollIntoView({behavior:"smooth",block:"start"});}});
+document.getElementById("bagBtn").addEventListener("click",()=>{
+ const want=["Putters & Approach","Midranges","Fairway Drivers","Distance Drivers"];let added=0;
+ for(const cat of want){const pool=NORM.filter(d=>d.status==="available"&&catOf(d)===cat&&parseFloat(d.price_usd));
+  if(pool.some(d=>CART.has(d.id)))continue;
+  pool.sort((a,b)=>(parseFloat(b.condition)||0)/(parseFloat(b.price_usd)) - (parseFloat(a.condition)||0)/(parseFloat(a.price_usd)));
+  const best=pool[0];if(best){CART.add(best.id);added++;}}
+ saveCart();renderCart();syncCardBtns();openCart(true);});
+function factoryBar(){const n=NORM.filter(d=>d.status==="available"&&isFactory(d)).length;
+ document.getElementById("factoryBar").hidden=!n;document.getElementById("factoryN").textContent=n;}
+document.getElementById("factoryBtn").addEventListener("click",()=>{SHOW="factory";document.getElementById("showSel").value="factory";
+ draw(document.getElementById("q").value);drawChart();document.getElementById("grid").scrollIntoView({behavior:"smooth",block:"start"});});
 load();setInterval(load,120000);
 async function loadTesti(){try{
  const r=await fetch("testimonials/list.json?t="+Date.now());if(!r.ok)return;

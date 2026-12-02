@@ -7,90 +7,80 @@
 <title>Disc Diver — Friends &amp; Family</title>
 <style>
   :root{--ink:#eaf6f6;--muted:#9fc0c2;--faint:#6f9497;--panel:#0e2129;--panel2:#122a33;--line:#1d3b44;--aqua:#3ad6d6;--aqua-deep:#1a8f9a;--foam:#c8f2ee;
-    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+    --gold:#f2c94c;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
   *{box-sizing:border-box;}
-  body{margin:0;background:#081820;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.5;padding-bottom:90px;}
-  a{color:inherit;}
+  body{margin:0;background:#081820;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.5;padding-bottom:96px;}
+  a{color:inherit;} button{font-family:inherit;}
   .nav{background:rgba(8,24,32,.92);border-bottom:1px solid var(--line);}
-  .nav-in{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;}
+  .nav-in{max-width:1000px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;}
   .nav .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;text-decoration:none;margin-right:auto;}
   .nav .brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;}
-  .nav a.l{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;}
-  .nav a.l:hover{color:var(--aqua);}
-  @media (max-width:520px){.nav .brand span{display:none;} .nav a.l{font-size:13px;}}
-  .hero{text-align:center;padding:30px 20px 18px;background:radial-gradient(120% 90% at 50% -10%,#0d4a5a 0%,#093642 40%,#081820 100%);}
-  .hero img{width:74px;height:74px;border-radius:50%;object-fit:cover;box-shadow:0 8px 24px rgba(0,0,0,.5);}
-  .eyebrow{margin:10px 0 6px;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--aqua);font-weight:700;}
-  h1{margin:0;font-size:clamp(30px,6.5vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.05;
+  .nav a.l{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;} .nav a.l:hover{color:var(--aqua);}
+  .hero{text-align:center;padding:26px 18px 6px;}
+  h1{margin:0;font-size:clamp(30px,6.5vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.05;
     background:linear-gradient(180deg,#eafcfb,#7fd9dd);-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .lede{margin:10px auto 0;max-width:52ch;color:var(--foam);font-size:15.5px;opacity:.92;}
-  .steps{display:flex;justify-content:center;gap:8px 18px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--muted);}
-  .steps b{color:var(--aqua);}
-  .bar{position:sticky;top:0;z-index:10;background:rgba(8,24,32,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
-  .bar-in{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
-  #q{flex:1 1 220px;padding:11px 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:15px var(--sans);}
-  #q:focus{outline:2px solid var(--aqua);outline-offset:1px;}
-  .chips{display:flex;gap:6px;flex-wrap:wrap;}
-  .chip{padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:600 13px var(--sans);cursor:pointer;}
+  .lede{margin:8px auto 0;max-width:46ch;color:var(--foam);font-size:15.5px;opacity:.92;}
+  .wrap{max-width:1000px;margin:0 auto;padding:14px 18px;}
+  .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 14px;font-size:14px;}
+  .crumbs button{background:var(--panel);border:1px solid var(--line);color:var(--aqua);padding:7px 12px;border-radius:999px;font-weight:700;cursor:pointer;}
+  .crumbs .here{color:var(--ink);font-weight:800;padding:7px 4px;}
+  .crumbs .sep{color:var(--faint);}
+  .stepq{margin:0 0 12px;font-size:21px;font-weight:800;letter-spacing:-.01em;}
+  .stepq small{display:block;font-size:13.5px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:2px;}
+  .search{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:16px var(--sans);margin-bottom:14px;}
+  .search:focus{outline:2px solid var(--aqua);outline-offset:1px;}
+  .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));}
+  .tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:74px;padding:12px;border-radius:14px;
+    border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:800;font-size:15px;text-align:center;cursor:pointer;transition:all .14s ease;}
+  .tile:hover{border-color:var(--aqua);transform:translateY(-2px);}
+  .tile small{font-weight:600;color:var(--faint);font-size:12px;}
+  .tile.feat{border-color:var(--aqua-deep);background:linear-gradient(160deg,rgba(58,214,214,.12),rgba(58,214,214,.03));}
+  .tile.gear{border-style:dashed;}
+  .mgrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));}
+  .mtile{padding:0;overflow:hidden;justify-content:flex-start;}
+  .mtile .ph{width:100%;aspect-ratio:1/1;background:#eef0f2;display:flex;align-items:center;justify-content:center;font-size:34px;}
+  .mtile .ph img{width:100%;height:100%;object-fit:contain;}
+  .mtile .nm{padding:8px 8px 10px;font-size:14px;line-height:1.25;}
+  .badge{position:absolute;top:6px;left:6px;font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:999px;letter-spacing:.03em;}
+  .badge.used{background:linear-gradient(90deg,#ffd873,#f2b705);color:#2a1a00;}
+  .badge.new{left:auto;right:6px;background:var(--aqua);color:#04231b;}
+  .tp{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);}
+  .plist{display:flex;flex-direction:column;gap:8px;}
+  .prow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel);color:var(--ink);font-weight:800;font-size:15.5px;cursor:pointer;text-align:left;}
+  .prow:hover{border-color:var(--aqua);}
+  .prow .st{font-size:12px;font-weight:700;color:#7fe3a8;white-space:nowrap;} .prow .st.out{color:var(--faint);}
+  .detail{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:start;}
+  .detail .big{width:100%;aspect-ratio:1/1;border-radius:14px;background:#eef0f2;object-fit:contain;}
+  .fld{margin-bottom:14px;} .fld>label{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:6px;letter-spacing:.03em;text-transform:uppercase;}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;}
+  .chip{padding:9px 13px;border-radius:10px;border:1px solid var(--aqua-deep);background:transparent;color:var(--foam);font:700 14px var(--sans);cursor:pointer;}
   .chip[aria-pressed="true"]{background:var(--aqua);border-color:var(--aqua);color:#04231b;}
-  .tog{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-weight:600;cursor:pointer;}
-  .tog input{accent-color:var(--aqua);}
-  main{max-width:1100px;margin:0 auto;padding:6px 20px 30px;}
-  .line{margin-top:26px;}
-  .lhead{display:flex;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:12px;}
-  .lhead h2{margin:0;font-size:18px;font-weight:800;}
-  .lhead span{font-size:12.5px;color:var(--faint);}
-  .molds{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));}
-  .mold{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;}
-  .mold{display:flex;gap:12px;align-items:flex-start;}
-  .mold .pic{flex:none;width:84px;height:84px;border-radius:10px;background:#eef0f2;object-fit:contain;cursor:pointer;}
-  .mold .nopic{flex:none;width:84px;height:84px;border-radius:10px;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:26px;}
-  .mold .mb{flex:1;min-width:0;}
-  .mt{flex-wrap:wrap;display:flex;align-items:center;gap:8px;font-weight:800;font-size:15.5px;}
-  .tp{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;}
-  .tp.Driver{background:rgba(255,138,92,.16);color:#ff9f7a;} .tp.Midrange{background:rgba(127,227,168,.16);color:#7fe3a8;} .tp.Putter{background:rgba(108,196,255,.16);color:#8fd0ff;}
-  .nw{font-size:10.5px;font-weight:800;color:#04231b;background:var(--aqua);padding:2px 7px;border-radius:999px;}
-  .ws{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
-  .w{padding:6px 10px;border-radius:9px;border:1px solid var(--aqua-deep);background:transparent;color:var(--foam);font:700 12.5px var(--sans);cursor:pointer;font-variant-numeric:tabular-nums;}
-  .w:hover{background:rgba(58,214,214,.1);}
-  .w.sel{background:var(--aqua);border-color:var(--aqua);color:#04231b;}
-  .w.out{border-color:var(--line);color:var(--faint);text-decoration:line-through;cursor:not-allowed;background:transparent;}
-  .w .q{display:inline-block;margin-left:4px;background:#04231b;color:var(--aqua);border-radius:6px;padding:0 5px;font-size:11px;}
-  .empty{text-align:center;color:var(--muted);padding:50px 10px;}
-  .key{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--faint);margin-top:10px;justify-content:center;}
-  .key i{display:inline-block;width:20px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px;border:1px solid var(--aqua-deep);}
-  .used{display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;
-    text-decoration:none;color:#04231b;background:linear-gradient(90deg,#ffd873,#f2b705);}
-  .used:hover{filter:brightness(1.06);}
-  .ustrip{max-width:1100px;margin:18px auto 0;padding:0 20px;}
-  .ustrip .uin{border:1px solid var(--aqua-deep);border-radius:16px;padding:16px;background:linear-gradient(160deg,#0f2f39,#0a1c23);}
+  .chip:disabled{border-color:var(--line);color:var(--faint);text-decoration:line-through;cursor:not-allowed;}
+  .txt{width:100%;padding:12px 13px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:15px var(--sans);}
+  .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  .qty button{background:var(--panel2);border:0;color:var(--aqua);width:42px;height:42px;font:800 20px var(--sans);cursor:pointer;}
+  .qty span{min-width:40px;text-align:center;font-weight:800;font-size:17px;}
+  .add{width:100%;padding:15px;border-radius:12px;border:0;background:var(--aqua);color:#04231b;font:800 17px var(--sans);cursor:pointer;}
+  .usedtip{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:rgba(242,201,76,.1);border:1px solid rgba(242,201,76,.4);font-size:14px;}
+  .usedtip a{color:var(--gold);font-weight:800;}
+  .empty{color:var(--muted);text-align:center;padding:30px 10px;}
+  .other{margin-top:16px;text-align:center;font-size:14px;color:var(--muted);}
+  .other button{background:none;border:0;color:var(--aqua);font-weight:800;font-size:14px;cursor:pointer;text-decoration:underline;}
+  #toast{position:fixed;left:50%;top:16px;transform:translateX(-50%) translateY(-160%);z-index:60;background:#7fe3a8;color:#04231b;font-weight:800;
+    padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .25s ease;max-width:90vw;}
+  #toast.show{transform:translateX(-50%) translateY(0);}
+  .ustrip{max-width:1000px;margin:26px auto 0;padding:0 18px;}
+  .uin{border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(160deg,#0f2f39,#0a1c23);}
   .uhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;}
-  .uhead h2{margin:0;font-size:18px;font-weight:800;} .uhead p{margin:2px 0 0;color:var(--muted);font-size:13px;}
-  .uhead a{padding:10px 15px;border-radius:10px;background:var(--aqua);color:#04231b;font-weight:800;text-decoration:none;font-size:14px;}
-  .urow{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory;}
-  .ucard{flex:0 0 140px;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;}
+  .uhead h2{margin:0;font-size:17px;font-weight:800;} .uhead p{margin:2px 0 0;color:var(--muted);font-size:13px;}
+  .uhead a{padding:10px 14px;border-radius:10px;background:var(--aqua);color:#04231b;font-weight:800;text-decoration:none;font-size:14px;}
+  .urow{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;}
+  .ucard{flex:0 0 130px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;}
   .ucard img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#eef0f2;display:block;}
-  .ucard div{padding:7px 9px;font-size:12.5px;font-weight:700;line-height:1.3;}
-  .ucard b{color:var(--aqua);display:block;font-size:15px;}
-  .tused{font-size:12px;margin-top:6px;} .tused a{color:#f2c94c;font-weight:800;}
-  .iw{max-width:1100px;margin:30px auto 0;padding:0 20px;}
-  .iw .iin{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--panel);}
-  .iw h2{margin:0 0 4px;font-size:19px;font-weight:800;} .iw p.s{margin:0 0 12px;color:var(--muted);font-size:13.5px;}
-  #iBrand{width:100%;max-width:420px;padding:12px 14px;border-radius:11px;border:1px solid var(--aqua-deep);background:var(--panel2);color:var(--ink);font:600 15px var(--sans);}
-  #iBrand:focus{outline:2px solid var(--aqua);outline-offset:1px;}
-  .bchips{display:flex;flex-wrap:wrap;gap:7px;}
-  .bchip{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--foam);font:700 13px var(--sans);cursor:pointer;}
-  .bchip:hover{border-color:var(--aqua-deep);} .bchip[aria-pressed="true"]{background:var(--aqua);border-color:var(--aqua);color:#04231b;}
-  .iform{margin-top:14px;display:grid;grid-template-columns:2fr 1.4fr 1.2fr 1.4fr .8fr auto;gap:8px;align-items:end;}
-  .iform label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:3px;}
-  .iform input{width:100%;padding:10px 11px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:14px var(--sans);}
-  .iform button{padding:11px 14px;border-radius:9px;border:0;background:var(--aqua);color:#04231b;font:800 14px var(--sans);cursor:pointer;white-space:nowrap;}
-  .iok{margin-top:8px;font-size:13px;color:#7fe3a8;min-height:1em;}
-  @media (max-width:760px){.iform{grid-template-columns:1fr 1fr;} .iform .full{grid-column:1/-1;}}
-  /* order tray */
-  #fab{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:20;display:none;align-items:center;gap:10px;
-    padding:14px 22px;border-radius:999px;border:0;background:var(--aqua);color:#04231b;font:800 16px var(--sans);
-    box-shadow:0 10px 30px rgba(58,214,214,.45),0 4px 14px rgba(0,0,0,.4);cursor:pointer;white-space:nowrap;}
+  .ucard div{padding:7px 9px;font-size:12.5px;font-weight:700;line-height:1.3;} .ucard b{color:var(--aqua);display:block;font-size:15px;}
+  #fab{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:20;display:none;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;border:0;
+    background:var(--aqua);color:#04231b;font:800 16px var(--sans);box-shadow:0 10px 30px rgba(58,214,214,.45),0 4px 14px rgba(0,0,0,.4);cursor:pointer;white-space:nowrap;}
   #fab.show{display:inline-flex;}
   #bg{position:fixed;inset:0;background:rgba(2,10,14,.6);z-index:30;display:none;} #bg.open{display:block;}
   #tray{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:40;background:#0b1d25;border-left:1px solid var(--line);
@@ -98,23 +88,23 @@
   #tray.open{transform:none;}
   .th{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);}
   .th h3{margin:0;font-size:20px;} .th button{background:none;border:0;color:var(--muted);font-size:30px;cursor:pointer;line-height:1;}
-  .tl{flex:1;overflow:auto;padding:6px 20px;}
-  .ti{padding:12px 0;border-bottom:1px solid var(--line);}
-  .tr{display:flex;align-items:center;gap:10px;}
-  .tn{flex:1;font-weight:700;font-size:14px;line-height:1.3;} .tn small{display:block;color:var(--faint);font-weight:600;}
-  .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;overflow:hidden;}
-  .qty button{background:var(--panel2);border:0;color:var(--aqua);width:30px;height:30px;font:800 16px var(--sans);cursor:pointer;}
-  .qty span{min-width:28px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums;}
-  .ti input{width:100%;margin-top:8px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:13px var(--sans);}
-  .tf{padding:14px 20px 20px;border-top:1px solid var(--line);background:#0e2129;}
-  .tf .sum{font-weight:800;font-size:16px;margin-bottom:6px;}
-  .tf .note{font-size:12.5px;color:var(--muted);margin:0 0 8px;}
-  .tf input,.tf textarea{width:100%;margin-top:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:14px var(--sans);}
-  .tf textarea{min-height:56px;resize:vertical;}
-  .btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:14px;border-radius:12px;font:800 16px var(--sans);text-decoration:none;border:1px solid var(--aqua);}
-  .btn.p{background:var(--aqua);color:#04231b;} .btn.s{color:var(--aqua);font-size:14px;padding:10px;}
-  .err{color:#f2a49c;font-size:13px;min-height:1em;margin:6px 0 0;}
+  .tl{flex:1;overflow:auto;padding:6px 20px;min-height:90px;}
+  .ti{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);}
+  .ti img,.ti .np{width:48px;height:48px;border-radius:8px;background:#eef0f2;object-fit:contain;flex:none;}
+  .ti .np{background:var(--panel2);display:flex;align-items:center;justify-content:center;}
+  .ti .tn{flex:1;font-weight:700;font-size:14px;line-height:1.3;} .ti .tn small{display:block;color:var(--faint);font-weight:600;}
+  .ti .rm{background:none;border:0;color:var(--faint);font-size:22px;cursor:pointer;} .ti .rm:hover{color:#f2766b;}
+  .tf{padding:14px 20px 20px;border-top:1px solid var(--line);background:#0e2129;max-height:64vh;overflow:auto;}
+  .tf .lab{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 6px;}
+  .tf .lab:first-child{margin-top:0;}
+  .paw .chip{flex:1;text-align:center;}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:15px;border-radius:12px;font:800 16px var(--sans);text-decoration:none;border:1px solid var(--aqua);}
+  .btn.p{background:var(--aqua);color:#04231b;} .btn.s{color:var(--aqua);font-size:14px;padding:10px;margin-top:8px;}
+  .err{color:#f2a49c;font-size:13px;min-height:1em;margin:8px 0 0;}
   footer{text-align:center;color:var(--faint);font-size:12px;padding:20px;}
+  [hidden]{display:none !important;}
+  @media (max-width:600px){.detail{grid-template-columns:1fr;} .detail .big{max-width:220px;margin:0 auto;display:block;}
+    .nav .brand span{display:none;} .nav a.l{font-size:13px;} .grid,.mgrid{grid-template-columns:repeat(2,1fr);}}
 </style>
 </head>
 <body>
@@ -122,163 +112,205 @@
   <a class="brand" href="./"><img src="logo.jpg" alt=""><span>Disc Diver</span></a>
   <a class="l" href="./#shop">Used discs</a><a class="l" href="stories.html">Stories</a><a class="l" href="wishlist.html">Request</a>
 </div></nav>
+
 <header class="hero">
-  <p class="eyebrow">New discs, ordered through me</p>
   <h1>Friends &amp; Family</h1>
-  <p class="lede">Below is MVP&rsquo;s current catalog with live stock by weight, plus <a href="#otherBrands" style="color:var(--aqua)">25+ other brands &amp; gear</a>. Build your list, send it to me, and I&rsquo;ll text you a price before anything&rsquo;s ordered.</p>
-  <div class="steps"><span><b>1</b> Tap weights</span><span><b>2</b> Add color notes</span><span><b>3</b> Text me the list</span><span><b>4</b> I quote &amp; order</span></div>
+  <p class="lede">New discs from <span id="nb">30</span> brands, ordered through me. Pick what you want, I&rsquo;ll text you a price, and we meet up locally. No shipping.</p>
 </header>
 
-<div class="bar"><div class="bar-in">
-  <input id="q" type="search" placeholder="Search mold or plastic (Envy, Neutron, Hex…)" autocomplete="off">
-  <div class="chips" id="brands"></div>
-  <div class="chips" id="types"></div>
-  <label class="tog"><input type="checkbox" id="instock" checked> In stock only</label>
-</div></div>
+<main class="wrap">
+  <nav class="crumbs" id="crumbs" aria-label="Steps"></nav>
+  <section id="step"><div class="empty">Loading brands&hellip;</div></section>
+</main>
 
 <section class="ustrip" id="ustrip" hidden><div class="uin">
-  <div class="uhead"><div><h2>🥏 Or grab one I pulled from the water</h2><p>Cleaned up, flight-ready, and usually way cheaper than new.</p></div><a href="./#shop">Shop recovered discs →</a></div>
+  <div class="uhead"><div><h2>🥏 Or grab one I pulled from the water</h2><p>Cleaned up, flight-ready, and usually way cheaper than new.</p></div><a href="./#shop">Shop used discs →</a></div>
   <div class="urow" id="urow"></div></div></section>
-<main>
-  <div class="key"><span><i></i>In stock (tap to add)</span><span><i style="background:var(--aqua)"></i>Picked</span><span><i style="border-color:var(--line);background:repeating-linear-gradient(45deg,transparent 0 3px,#1d3b44 3px 4px)"></i>Out of stock at MVP</span></div>
-  <div id="list"><div class="empty">Loading MVP catalog&hellip;</div></div>
-</main>
-<section class="iw" id="otherBrands"><div class="iin">
-  <h2>🏷️ Want a different brand, or gear?</h2>
-  <p class="s">I can get 25+ other brands plus bags, carts and gear. Pick one, tell me what you want, and it goes on the same list.</p>
-  <label for="iBrand" class="sr" style="position:absolute;left:-9999px">Brand or gear</label>
-  <select id="iBrand"><option value="">Choose a brand or gear type…</option></select>
-  <div class="iform" id="iform" hidden>
-    <div class="full"><label for="iMold">Mold *</label><input id="iMold" placeholder="e.g. Pain, Mantra, Shield"></div>
-    <div><label for="iPl">Plastic</label><input id="iPl" placeholder="any"></div>
-    <div><label for="iWt">Weight</label><input id="iWt" placeholder="e.g. 170-175"></div>
-    <div><label for="iCol">Color / stamp</label><input id="iCol" placeholder="any"></div>
-    <div><label for="iQty">Qty</label><input id="iQty" type="number" min="1" value="1" inputmode="numeric"></div>
-    <div class="full" style="grid-column:auto"><button type="button" id="iAdd">+ Add to list</button></div>
-  </div>
-  <div class="iok" id="iok"></div>
-</div></section>
 <footer id="foot"></footer>
 
+<div id="toast" role="status"></div>
 <button id="fab" type="button">📋 My list <span id="fabN"></span></button>
 <div id="bg"></div>
 <aside id="tray" aria-hidden="true">
-  <div class="th"><h3>Your disc list</h3><button type="button" id="x" aria-label="Close">&times;</button></div>
+  <div class="th"><h3>Your list</h3><button type="button" id="x" aria-label="Close">&times;</button></div>
   <div class="tl" id="tl"></div>
   <div class="tf">
-    <div class="sum" id="sum"></div>
-    <p class="note">No prices here. I&rsquo;ll text you a quote before anything gets ordered.</p>
-    <input id="nm" placeholder="Your name" autocomplete="name">
-    <textarea id="nt" placeholder="Anything else? Need-by date, color priorities, ok with substitutes…"></textarea>
+    <div class="lab">Where should we meet?</div>
+    <div class="chips" id="meet"></div>
+    <input class="txt" id="meetOther" placeholder="Where works for you?" hidden style="margin-top:8px">
+    <div class="lab">🐾 Add a little for the Humane Society?</div>
+    <div class="chips paw" id="paw"></div>
+    <div class="lab">Your name</div>
+    <input class="txt" id="nm" autocomplete="name" placeholder="So I know who it's from">
+    <div class="lab">Anything else?</div>
+    <input class="txt" id="nt" placeholder="Need-by date, ok with substitutes…">
     <p class="err" id="err"></p>
     <a class="btn p" id="sendText" href="#">💬 Text my list to Juddy</a>
     <a class="btn s" id="sendEmail" href="#">or email it</a>
+    <p style="margin:10px 0 0;font-size:12px;color:var(--faint);text-align:center">I&rsquo;ll text back a price before anything gets ordered.</p>
   </div>
 </aside>
 
 <script>
 const PHONE="+16122039883", EMAIL="juddyneal@gmail.com";
-let CAT=null, BRAND="All", TYPE="All", PICK={}; // key -> {plastic,mold,w,qty,color}
-try{PICK=JSON.parse(localStorage.getItem("dd_mvp")||"{}");}catch(_){}
-const save=()=>{try{localStorage.setItem("dd_mvp",JSON.stringify(PICK));}catch(_){}};
+const CSV_URL="https://raw.githubusercontent.com/summitaiautomations-ui/juddy/claude/photobooth-disc-pics-vueawx/disc-pics-data/sheet.csv";
+const MEET=["Modest Putting","Local meetup","Somewhere else"], PAW=["No thanks","+$1","+$2"];
+const FEATURED=["MVP","Axiom","Streamline","Discmania","Dynamic Discs","Latitude 64","Westside Discs","Kastaplast"];
+const GEAR=["Bags & backpacks","Carts","Apparel & hats","Towels, retrievers & grip","Glow & UV lights","Mini discs & markers","Starter sets & putter packs","Something else"];
+const WEIGHTS=["Any","150-159g","160-169g","170-175g","175g+"];
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const keyOf=(p,m,w)=>p+"|"+m+"|"+w;
-const wfmt=w=>!w?"any weight":w==="Blank"?"Blank":/^[\d\-– ]+$/.test(w)?w.replace(/\s/g,"")+"g":w;
-function chips(el,vals,cur,set){el.innerHTML=vals.map(v=>'<button type="button" class="chip" aria-pressed="'+(v===cur)+'" data-v="'+esc(v)+'">'+esc(v)+'</button>').join("");
- el.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;set(b.dataset.v);render();};}
-function render(){if(!CAT)return;
- chips($("brands"),["All","MVP","Axiom","Streamline","Classic"],BRAND,v=>BRAND=v);
- chips($("types"),["All","Driver","Midrange","Putter"],TYPE,v=>TYPE=v);
- const q=$("q").value.trim().toLowerCase(), ins=$("instock").checked;let html="";
- for(const L of CAT.lines){if(BRAND!=="All"&&(BRAND==="Classic"?!/Classic/.test(L.plastic):(L.brand!==BRAND||/Classic/.test(L.plastic))))continue;
-  const ms=L.molds.filter(m=>(TYPE==="All"||m.type===TYPE)&&(!q||(L.plastic+" "+m.mold).toLowerCase().includes(q))&&(!ins||m.weights.some(w=>w.s==="in")));
-  if(!ms.length)continue;
-  html+='<section class="line"><div class="lhead"><h2>'+esc(L.plastic)+'</h2><span>'+ms.length+' mold'+(ms.length>1?'s':'')+'</span></div><div class="molds">'+
-   ms.map(m=>'<div class="mold">'+(m.img?'<img class="pic" loading="lazy" src="'+esc(m.img)+'" data-alt="'+esc([m.img].concat(m.alt||[]).join(" "))+'" alt="'+esc(L.plastic+" "+m.mold)+'" title="Tap for more colors">':'<span class="nopic">🥏</span>')+'<div class="mb"><div class="mt">'+esc(m.mold)+(m.type?' <span class="tp '+m.type+'">'+m.type+'</span>':'')+(m.isNew?' <span class="nw">NEW</span>':'')+'</div>'+usedBadge(m.mold)+'<div class="ws">'+
-    m.weights.filter(w=>!ins||w.s==="in").map(w=>{const k=keyOf(L.plastic,m.mold,w.w),p=PICK[k];
-     return w.s==="out"?'<button type="button" class="w out" disabled title="Out of stock at MVP">'+w.w+'</button>'
-      :'<button type="button" class="w'+(p?' sel':'')+'" data-k="'+esc(k)+'" title="'+(w.new?'Recently restocked':'')+'">'+(w.w==="Blank"?"Blank":w.w+"g")+(p&&p.qty>1?'<span class="q">×'+p.qty+'</span>':'')+'</button>';}).join("")+
-   '</div></div></div>').join("")+'</div></section>';}
- $("list").innerHTML=html||'<div class="empty">Nothing matches. Try clearing filters or unticking &ldquo;In stock only&rdquo;.</div>';
- tray();}
-function tray(){const ks=Object.keys(PICK),n=ks.reduce((a,k)=>a+PICK[k].qty,0);
- $("fab").classList.toggle("show",n>0);$("fabN").textContent="· "+n+" disc"+(n>1?"s":"");
- $("sum").textContent=n+" disc"+(n===1?"":"s")+" picked";
- $("tl").innerHTML=ks.length?ks.map(k=>{const p=PICK[k];return '<div class="ti"><div class="tr"><div class="tn">'+esc(p.mold)+'<small>'+esc(p.plastic)+(p.gear?(p.w?' · '+esc(p.w):''):' · '+esc(wfmt(p.w)))+''+'</small></div>'+
-  '<div class="qty"><button type="button" data-dec="'+esc(k)+'">−</button><span>'+p.qty+'</span><button type="button" data-inc="'+esc(k)+'">+</button></div></div>'+
-  usedNote(p.mold)+'<input data-col="'+esc(k)+'" placeholder="Color / stamp preference (optional)" value="'+esc(p.color||"")+'"></div>';}).join("")
-  :'<div class="empty">Nothing picked yet.</div>';}
-function msg(){const ks=Object.keys(PICK);const ln=p=>"• "+(p.qty>1?p.qty+"x ":"")+(p.gear?p.mold+(p.w?", "+p.w:"")+(p.color?", "+p.color:"")+" ["+p.plastic+"]"
-  :p.plastic+" "+p.mold+" — "+wfmt(p.w)+(p.color?" ("+p.color+")":""));
- const mvp=ks.map(k=>PICK[k]).filter(p=>p.src!=="IW"),iw=ks.map(k=>PICK[k]).filter(p=>p.src==="IW");
- return "[FRIENDS & FAMILY ORDER] Hey Juddy! Here's what I'd like:\n"+
- (mvp.length?"\nFrom MVP:\n"+mvp.map(ln).join("\n")+"\n":"")+(iw.length?"\nOther brands & gear:\n"+iw.map(ln).join("\n")+"\n":"")+
- ($("nt").value.trim()?"\n\nNotes: "+$("nt").value.trim():"")+"\n\nCan you send me a price? — "+$("nm").value.trim();}
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>String(s).toLowerCase().replace(/\(.*?\)/g,"").replace(/\b(conrad|simon line|mcmahon|hokom|new!)\b/g,"").replace(/[^a-z0-9]/g,"");
+let BR=[], USED=[], S={brand:null,mold:null,plastic:null,q:""}, D={w:"Any",color:"",qty:1};
+let LIST=[], O={meet:"Modest Putting",meetOther:"",paw:"No thanks",nm:"",nt:""};
+try{LIST=JSON.parse(localStorage.getItem("dd_ff")||"[]");Object.assign(O,JSON.parse(localStorage.getItem("dd_ff_o")||"{}"));}catch(_){}
+const save=()=>{try{localStorage.setItem("dd_ff",JSON.stringify(LIST));localStorage.setItem("dd_ff_o",JSON.stringify(O));}catch(_){}};
+
+/* ---------- data: MVP stock catalog + all-brands catalog ---------- */
+function fromMVP(cat){const by={};
+ for(const L of cat.lines){for(const m of L.molds){
+  const brand=/^Axiom/.test(L.plastic)?"Axiom":/^Streamline/.test(L.plastic)?"Streamline":"MVP";
+  const variant=(m.mold.match(/\((Soft|Firm)\)/i)||[])[1];
+  const moldName=m.mold.replace(/\s*\((Soft|Firm)\)/i,"").trim();
+  const plastic=L.plastic.replace(/^(MVP|Axiom|Streamline)\s+/,"")+(variant?" "+variant:"");
+  const b=by[brand]=by[brand]||{brand,molds:{}};
+  const mm=b.molds[moldName]=b.molds[moldName]||{mold:moldName,img:m.img||"",type:m.type,isNew:m.isNew,plastics:[]};
+  if(!mm.img&&m.img)mm.img=m.img; mm.isNew=mm.isNew||m.isNew;
+  mm.plastics.push({name:plastic,img:m.img||"",weights:m.weights});}}
+ return Object.values(by).map(b=>({brand:b.brand,stock:true,molds:Object.values(b.molds).sort((a,c)=>a.mold.localeCompare(c.mold))}));}
+function fromInf(cat){return cat.brands.filter(b=>b.molds.length).map(b=>({brand:b.brand,stock:false,
+ molds:b.molds.map(m=>({mold:m.mold,img:m.img,plastics:m.plastics.map(p=>({name:p}))})).sort((a,c)=>a.mold.localeCompare(c.mold))}));}
+const brandOf=n=>BR.find(b=>b.brand===n), moldOf=()=>S.brand&&S.mold&&brandOf(S.brand)&&brandOf(S.brand).molds.find(m=>m.mold===S.mold);
+function usedFor(mold){const k=norm(mold);return k.length<3?[]:USED.filter(d=>norm(d.mold)===k);}
+const inStock=p=>p.weights?p.weights.filter(w=>w.s==="in").length:0;
+
+/* ---------- render ---------- */
+function crumbs(){const c=[];const lab=S.brand==="__gear"?"Gear":S.brand;
+ c.push(S.brand?'<button type="button" data-go="brand">‹ All brands</button>':'<span class="here">Pick a brand</span>');
+ if(S.brand)c.push('<span class="sep">›</span>'+(S.mold?'<button type="button" data-go="mold">'+esc(lab)+'</button>':'<span class="here">'+esc(lab)+'</span>'));
+ if(S.mold&&S.brand!=="__gear"&&!S.custom)c.push('<span class="sep">›</span>'+(S.plastic?'<button type="button" data-go="plastic">'+esc(S.mold)+'</button>':'<span class="here">'+esc(S.mold)+'</span>'));
+ if(S.plastic&&S.brand!=="__gear"&&!S.custom)c.push('<span class="sep">›</span><span class="here">'+esc(S.plastic)+'</span>');
+ $("crumbs").innerHTML=c.join(" ");}
+function render(scroll){crumbs();let h="";const q=S.q.trim().toLowerCase();
+ if(!S.brand){
+  const list=BR.filter(b=>!q||b.brand.toLowerCase().includes(q)).sort((a,b)=>{const fa=FEATURED.indexOf(a.brand),fb=FEATURED.indexOf(b.brand);
+   return (fa<0?99:fa)-(fb<0?99:fb)||a.brand.localeCompare(b.brand);});
+  h='<h2 class="stepq">Which brand?<small>Tap one, or type to find it fast.</small></h2>'+
+   '<input class="search" id="q" type="search" placeholder="Search brands (Trash Panda, Kastaplast…)" value="'+esc(S.q)+'" autocomplete="off">'+
+   '<div class="grid">'+list.map(b=>'<button type="button" class="tile'+(FEATURED.includes(b.brand)?' feat':'')+'" data-brand="'+esc(b.brand)+'">'+esc(b.brand)+'<small>'+b.molds.length+' discs</small></button>').join("")+
+   ((!q||"gear bags carts apparel".includes(q))?'<button type="button" class="tile gear" data-brand="__gear">🎒 Bags, carts &amp; gear<small>and anything else</small></button>':'')+'</div>'+
+   (list.length?'':'<div class="empty">No brand called &ldquo;'+esc(S.q)+'&rdquo; here. <button type="button" class="chip" data-anybrand="1">Ask me anyway</button></div>');
+ } else if(S.brand==="__gear"&&!S.mold){
+  h='<h2 class="stepq">What kind of gear?</h2><div class="grid">'+GEAR.map(g=>'<button type="button" class="tile" data-mold="'+esc(g)+'">'+esc(g)+'</button>').join("")+'</div>';
+ } else if(S.brand==="__gear"||S.custom){ h=detail(null);
+ } else if(!S.mold){
+  const B=brandOf(S.brand),list=B.molds.filter(m=>!q||m.mold.toLowerCase().includes(q));
+  h='<h2 class="stepq">Which '+esc(S.brand)+' disc?<small>'+B.molds.length+' molds'+(B.stock?' · live stock from MVP':'')+'</small></h2>'+
+   '<input class="search" id="q" type="search" placeholder="Search '+esc(S.brand)+' discs…" value="'+esc(S.q)+'" autocomplete="off">'+
+   '<div class="grid mgrid">'+list.map(m=>{const u=usedFor(m.mold);return '<button type="button" class="tile mtile" data-mold="'+esc(m.mold)+'">'+
+    (u.length?'<span class="badge used">🥏 '+u.length+' used</span>':'')+(m.isNew?'<span class="badge new">NEW</span>':'')+
+    '<span class="ph">'+(m.img?'<img loading="lazy" src="'+esc(m.img)+'" alt="">':'🥏')+'</span><span class="nm">'+esc(m.mold)+(m.type?'<br><span class="tp">'+esc(m.type)+'</span>':'')+'</span></button>';}).join("")+'</div>'+
+   (list.length?'':'<div class="empty">No match for &ldquo;'+esc(S.q)+'&rdquo;.</div>')+
+   '<p class="other">Don&rsquo;t see it? <button type="button" data-custom="1">Tell me the disc</button></p>';
+ } else if(!S.plastic){
+  const M=moldOf();if(M.plastics.length===1){S.plastic=M.plastics[0].name;return render(scroll);}
+  h='<h2 class="stepq">Which plastic?<small>'+esc(S.brand)+' '+esc(S.mold)+'</small></h2>'+usedTip(S.mold)+'<div class="plist">'+
+   [...M.plastics].sort((a,b)=>inStock(b)-inStock(a)).map(p=>{const n=inStock(p);
+    return '<button type="button" class="prow" data-plastic="'+esc(p.name)+'"><span>'+esc(p.name)+'</span>'+
+     (p.weights?'<span class="st'+(n?'':' out')+'">'+(n?'✓ '+n+' weight'+(n>1?'s':'')+' in stock':'out at MVP')+'</span>':'<span class="st" style="color:var(--aqua)">›</span>')+'</button>';}).join("")+
+   '<button type="button" class="prow" data-plastic="Any / not sure"><span>Not sure, you pick</span><span class="st" style="color:var(--aqua)">›</span></button></div>';
+ } else h=detail(moldOf());
+ $("step").innerHTML=h;
+ const qi=$("q");if(qi)qi.oninput=e=>{S.q=e.target.value;const pos=e.target.selectionStart;render();const n=$("q");n.focus();n.setSelectionRange(pos,pos);};
+ if(scroll)$("crumbs").scrollIntoView({behavior:"smooth",block:"start"});}
+function usedTip(mold){const u=usedFor(mold);if(!u.length)return "";const lo=Math.min(...u.map(d=>parseFloat(d.price_usd)||99));
+ return '<p class="usedtip">💡 I have <b>'+u.length+' used '+esc(u[0].mold)+(u.length>1?'s':'')+'</b> from <b>$'+lo+'</b> right now. <a href="./?q='+encodeURIComponent(u[0].mold)+'#shop">Take a look →</a></p>';}
+function detail(M){const gear=S.brand==="__gear",free=gear||S.custom,P=M&&M.plastics.find(p=>p.name===S.plastic);
+ const img=(P&&P.img)||(M&&M.img)||"";let w="";
+ if(!gear){const ws=P&&P.weights?P.weights:null;
+  w='<div class="fld"><label>Weight</label><div class="chips" id="wts">'+
+   (ws?["Any"].concat(ws.map(x=>x.w==="Blank"?"Blank":x.w.replace(/^(\d)(\d)(\d)-(\d\d)$/,"$1$2$3-$1$4")+"g")).map((lab,i)=>{const out=i>0&&ws[i-1].s!=="in";
+     return '<button type="button" class="chip" data-w="'+esc(lab)+'" aria-pressed="'+(D.w===lab)+'"'+(out?' disabled title="Out of stock at MVP"':'')+'>'+esc(lab)+'</button>';}).join("")
+    :WEIGHTS.map(lab=>'<button type="button" class="chip" data-w="'+lab+'" aria-pressed="'+(D.w===lab)+'">'+lab+'</button>').join(""))+'</div></div>';}
+ const head=gear?esc(S.mold):S.custom?(S.brand==="__any"?"Which disc?":"Which "+esc(S.brand)+" disc?"):"Almost done";
+ const sub=gear?"Tell me what you&rsquo;re after":S.custom?"Type the name and any details you know":esc(S.brand)+" "+esc(S.mold)+" · "+esc(S.plastic);
+ return '<h2 class="stepq">'+head+'<small>'+sub+'</small></h2>'+(M?usedTip(S.mold):'')+
+  '<div class="detail">'+(img?'<img class="big" src="'+esc(img)+'" alt="">':'<div></div>')+'<div>'+
+  (free?'<div class="fld"><label>'+(gear?'What is it?':'Disc')+'</label><input class="txt" id="dItem" placeholder="'+(gear?'e.g. Grip EQ backpack, towel':'e.g. Inner Core, Star Destroyer')+'"></div>':'')+
+  w+'<div class="fld"><label>'+(gear?'Size / color':'Color or stamp')+' (optional)</label><input class="txt" id="dColor" placeholder="any"></div>'+
+  '<div class="fld"><label>How many?</label><div class="qty"><button type="button" data-q="-1" aria-label="Fewer">−</button><span id="dq">'+D.qty+'</span><button type="button" data-q="1" aria-label="More">+</button></div></div>'+
+  '<button type="button" class="add" id="addBtn">+ Add to my list</button></div></div>';}
+
+/* ---------- list ---------- */
+function tray(){const n=LIST.reduce((a,i)=>a+i.qty,0);
+ $("fab").classList.toggle("show",n>0);$("fabN").textContent="· "+n+" item"+(n>1?"s":"");
+ $("tl").innerHTML=LIST.length?LIST.map((i,k)=>'<div class="ti">'+(i.img?'<img src="'+esc(i.img)+'" alt="">':'<span class="np">🥏</span>')+
+  '<div class="tn">'+(i.qty>1?i.qty+'× ':'')+esc(i.title)+'<small>'+esc(i.sub)+'</small></div><button type="button" class="rm" data-rm="'+k+'" aria-label="Remove">&times;</button></div>').join("")
+  :'<div class="empty">Nothing on your list yet.</div>';
+ $("meet").innerHTML=MEET.map(m=>'<button type="button" class="chip" data-meet="'+m+'" aria-pressed="'+(O.meet===m)+'">'+m+'</button>').join("");
+ $("meetOther").hidden=O.meet!=="Somewhere else";$("meetOther").value=O.meetOther;
+ $("paw").innerHTML=PAW.map(m=>'<button type="button" class="chip" data-paw="'+m+'" aria-pressed="'+(O.paw===m)+'">'+(m==="No thanks"?m:'🐾 '+m)+'</button>').join("");
+ $("nm").value=O.nm;$("nt").value=O.nt;}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2200);}
+function message(){const lines=LIST.map(i=>"• "+(i.qty>1?i.qty+"x ":"")+i.title+(i.sub?" — "+i.sub:""));
+ const where=O.meet==="Somewhere else"?(O.meetOther||"somewhere else"):O.meet;
+ return "[FRIENDS & FAMILY ORDER] Hey Juddy! Here's my list:\n\n"+lines.join("\n")+
+  "\n\nMeet up: "+where+(O.paw!=="No thanks"?"\n🐾 Humane Society: "+O.paw:"")+(O.nt?"\nNotes: "+O.nt:"")+
+  "\n\nCan you send me a price? — "+O.nm;}
+function open_(o){$("tray").classList.toggle("open",o);$("bg").classList.toggle("open",o);$("tray").setAttribute("aria-hidden",String(!o));}
+
+/* ---------- events ---------- */
 document.addEventListener("click",e=>{let b;
- if(b=e.target.closest(".pic")){const a=b.dataset.alt.split(" ");if(a.length>1){const i=(a.indexOf(b.getAttribute("src"))+1)%a.length;b.src=a[i];}return;}
- if(b=e.target.closest(".w[data-k]")){const k=b.dataset.k,[pl,mo,w]=k.split("|");if(PICK[k])delete PICK[k];else PICK[k]={plastic:pl,mold:mo,w,qty:1,color:""};save();render();return;}
- if(b=e.target.closest("[data-inc]")){PICK[b.dataset.inc].qty++;save();render();return;}
- if(b=e.target.closest("[data-dec]")){const k=b.dataset.dec;if(--PICK[k].qty<1)delete PICK[k];save();render();if(!Object.keys(PICK).length)open_(false);return;}
+ if(b=e.target.closest("[data-go]")){const g=b.dataset.go;
+  if(g==="brand")S={brand:null,mold:null,plastic:null,q:""};
+  else if(g==="mold"){S.mold=null;S.plastic=null;S.custom=false;S.q="";} else S.plastic=null;render(true);return;}
+ if(b=e.target.closest("[data-anybrand]")){S={brand:S.q.trim()||"__any",mold:"?",plastic:"?",q:"",custom:true};D={w:"Any",color:"",qty:1};render(true);return;}
+ if(b=e.target.closest("[data-brand]")){S={brand:b.dataset.brand,mold:null,plastic:null,q:""};render(true);return;}
+ if(b=e.target.closest("[data-mold]")){S.mold=b.dataset.mold;S.plastic=null;S.q="";D={w:"Any",color:"",qty:1};render(true);return;}
+ if(b=e.target.closest("[data-custom]")){S.mold="?";S.plastic="?";S.custom=true;D={w:"Any",color:"",qty:1};render(true);return;}
+ if(b=e.target.closest("[data-plastic]")){S.plastic=b.dataset.plastic;D={w:"Any",color:"",qty:1};render(true);return;}
+ if(b=e.target.closest("[data-w]")){D.w=b.dataset.w;document.querySelectorAll("#wts .chip").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));return;}
+ if(b=e.target.closest("[data-q]")){D.qty=Math.max(1,D.qty+(+b.dataset.q));$("dq").textContent=D.qty;return;}
+ if(e.target.closest("#addBtn")){const gear=S.brand==="__gear",free=gear||S.custom,item=$("dItem")?$("dItem").value.trim():"";
+  if(free&&!item){$("dItem").focus();$("dItem").placeholder="Tell me what to get";return;}
+  D.color=$("dColor").value.trim();const M=free?null:moldOf(),P=M&&M.plastics.find(p=>p.name===S.plastic);
+  const bname=S.brand==="__any"?"":S.brand;
+  const title=gear?item:S.custom?[bname,item].filter(Boolean).join(" "):S.brand+" "+S.mold;
+  const sub=gear?[S.mold,D.color].filter(Boolean).join(" · ")
+   :[S.custom?"":(S.plastic==="Any / not sure"?"any plastic":S.plastic),D.w==="Any"?"any weight":D.w,D.color].filter(Boolean).join(" · ");
+  LIST.push({title,sub,qty:D.qty,img:(P&&P.img)||(M&&M.img)||""});save();tray();toast("✓ Added "+title);
+  const keep=(S.brand==="__any")?null:S.brand;S={brand:keep,mold:null,plastic:null,q:""};render(true);return;}
+ if(b=e.target.closest("[data-rm]")){LIST.splice(+b.dataset.rm,1);save();tray();if(!LIST.length)open_(false);return;}
+ if(b=e.target.closest("[data-meet]")){O.meet=b.dataset.meet;save();tray();if(O.meet==="Somewhere else")$("meetOther").focus();return;}
+ if(b=e.target.closest("[data-paw]")){O.paw=b.dataset.paw;save();tray();return;}
  if(e.target.closest("#fab")){open_(true);return;}
  if(e.target.closest("#x")||e.target.id==="bg"){open_(false);return;}
- if(b=e.target.closest("#sendText,#sendEmail")){if(!$("nm").value.trim()){e.preventDefault();$("err").textContent="Add your name so I know who it's from.";return;}
-  $("err").textContent="";const body=msg();
+ if(b=e.target.closest("#sendText,#sendEmail")){if(!O.nm.trim()){e.preventDefault();$("err").textContent="Add your name so I know who it's from.";$("nm").focus();return;}
+  $("err").textContent="";const body=message();
   b.href=b.id==="sendText"?"sms:"+PHONE+"?&body="+encodeURIComponent(body)
-   :"mailto:"+EMAIL+"?bcc=summitaiautomations@gmail.com&subject="+encodeURIComponent("Friends & Family order — "+$("nm").value.trim())+"&body="+encodeURIComponent(body);}
+   :"mailto:"+EMAIL+"?bcc=summitaiautomations@gmail.com&subject="+encodeURIComponent("Friends & Family order — "+O.nm)+"&body="+encodeURIComponent(body);}
 });
-document.addEventListener("input",e=>{if(e.target.dataset.col){PICK[e.target.dataset.col].color=e.target.value;save();}});
-$("q").addEventListener("input",render);$("instock").addEventListener("change",render);
-function open_(o){$("tray").classList.toggle("open",o);$("bg").classList.toggle("open",o);$("tray").setAttribute("aria-hidden",String(!o));}
+["nm","nt","meetOther"].forEach(id=>$(id).addEventListener("input",e=>{O[id]=e.target.value;save();}));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")open_(false);});
 
-// ── Used-disc cross-sell: pulls Juddy's live recovered-disc inventory ──
-const CSV_URL="https://raw.githubusercontent.com/summitaiautomations-ui/juddy/claude/photobooth-disc-pics-vueawx/disc-pics-data/sheet.csv";
-let USED=[];
-const base=m=>String(m).toLowerCase().replace(/\(.*?\)/g,"").replace(/\b(conrad|simon line|mcmahon|hokom|king|new!)\b/g,"").replace(/[^a-z0-9]/g,"");
-function usedFor(mold){const b=base(mold);return b.length<3?[]:USED.filter(d=>base(d.mold)===b);}
-function usedBadge(mold){const u=usedFor(mold);if(!u.length)return "";const lo=Math.min(...u.map(d=>parseFloat(d.price_usd)||99));
- return '<a class="used" href="./?q='+encodeURIComponent(u[0].mold)+'#shop" target="_blank" rel="noopener">🥏 '+u.length+' used from $'+lo+' →</a>';}
-function usedNote(mold){const u=usedFor(mold);if(!u.length)return "";const lo=Math.min(...u.map(d=>parseFloat(d.price_usd)||99));
- return '<div class="tused">💡 I have '+u.length+' used '+esc(u[0].mold)+(u.length>1?'s':'')+' from $'+lo+'. <a href="./?q='+encodeURIComponent(u[0].mold)+'#shop" target="_blank" rel="noopener">Take a look</a></div>';}
+/* ---------- load ---------- */
 function parseRows(t){const R=[];let row=[],f="",i=0,q=false;while(i<t.length){const c=t[i];
  if(q){if(c=='"'&&t[i+1]=='"'){f+='"';i+=2;continue;}if(c=='"'){q=false;i++;continue;}f+=c;i++;continue;}
  if(c=='"'){q=true;i++;continue;}if(c==','){row.push(f);f="";i++;continue;}if(c=='\r'){i++;continue;}
  if(c=='\n'){row.push(f);R.push(row);row=[];f="";i++;continue;}f+=c;i++;}if(f||row.length){row.push(f);R.push(row);}return R;}
-fetch(CSV_URL+"?t="+Date.now()).then(r=>r.text()).then(t=>{const R=parseRows(t),h=R[0];
- USED=R.slice(1).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||"").trim()]))).filter(d=>d.status.toLowerCase()==="available"&&d.photo_url&&d.price_usd);
- const pick=[...USED].sort(()=>Math.random()-.5).slice(0,10);
- document.getElementById("urow").innerHTML=pick.map(d=>'<a class="ucard" href="./?q=%23'+d.id+'#shop"><img loading="lazy" src="'+d.photo_url+'" alt=""><div>'+esc([d.brand,d.mold].filter(x=>x&&x!=="unknown").join(" "))+'<b>$'+d.price_usd+'</b></div></a>').join("");
- document.getElementById("ustrip").hidden=!pick.length;render();}).catch(()=>{});
-
-// ── Other brands via Infinite Discs wholesale (free-text items) ──
-const IW_BRANDS=["ABC Discs","Alfa Discs","Birdie Disc Golf Supply","Clash Discs","Dino Discs","Discmania","Disctroyer","Divergent Discs","Doomsday Discs",
- "Dynamic Discs","Finish Line Discs","Infinite Discs","Kastaplast","Latitude 64","Legacy Discs","Lone Star Disc","Meridian Discs","Neptune Discs","Prodiscus",
- "RPM Discs","Thought Space Athletics","Trash Panda Disc Golf","Uplay Disc Golf","Viking Discs","Westside Discs","Wing It Disc Golf","Yikun Discs"];
-const IW_GEAR=["Bags & backpacks","Carts","Apparel & hats","Accessories (towels, retrievers, grip…)","Glow & UV lights","Mini discs & markers","Starter sets & putter packs","Games & puzzles"];
-let IWB="";
-const isGear=b=>IW_GEAR.includes(b);
-function iwChips(){const sel=document.getElementById("iBrand");
- if(sel.options.length<2)sel.innerHTML='<option value="">Choose a brand or gear type…</option><optgroup label="Disc brands">'+
-  IW_BRANDS.map(b=>'<option>'+esc(b)+'</option>').join("")+'</optgroup><optgroup label="Bags, carts &amp; gear">'+IW_GEAR.map(b=>'<option>'+esc(b)+'</option>').join("")+'</optgroup>';
- const g=isGear(IWB),L=(id,t)=>document.querySelector('label[for="'+id+'"]').textContent=t;
- L("iMold",g?"Item *":"Mold *");L("iPl",g?"Brand / model":"Plastic");L("iWt",g?"Size":"Weight");
- document.getElementById("iMold").placeholder=g?"e.g. Grip EQ bag, towel, cart":"e.g. Pain, Mantra, Shield";
- document.getElementById("iWt").placeholder=g?"e.g. L, one size":"e.g. 170-175";}
-document.getElementById("iBrand").addEventListener("change",e=>{IWB=e.target.value;iwChips();
- document.getElementById("iform").hidden=!IWB;document.getElementById("iok").textContent="";if(IWB)document.getElementById("iMold").focus();});
-document.getElementById("iAdd").addEventListener("click",()=>{const g=id=>document.getElementById(id).value.trim();
- if(!g("iMold")){document.getElementById("iok").textContent="Type the mold first.";return;}
- const pl=IWB+(g("iPl")?" "+g("iPl"):""),k="IW|"+pl+"|"+g("iMold")+"|"+g("iWt")+"|"+Date.now();
- PICK[k]={src:"IW",gear:isGear(IWB),plastic:pl,mold:g("iMold"),w:g("iWt"),qty:Math.max(1,parseInt(g("iQty"))||1),color:g("iCol")};save();render();
- document.getElementById("iok").textContent="✓ Added "+IWB+" "+g("iMold")+" to your list.";
- ["iMold","iPl","iWt","iCol"].forEach(id=>document.getElementById(id).value="");document.getElementById("iQty").value=1;});
-iwChips();
-fetch("mvp-catalog.json?t="+Date.now()).then(r=>r.json()).then(d=>{CAT=d;
- const live=new Set(d.lines.flatMap(L=>L.molds.flatMap(m=>m.weights.map(w=>keyOf(L.plastic,m.mold,w.w)))));
- for(const k of Object.keys(PICK))if(PICK[k].src!=="IW"&&!live.has(k))delete PICK[k];save();
- $("foot").textContent="MVP stock as of "+d.generated+" (MVP form v"+d.version+"). Stock can change before I place the order, so I'll confirm.";
- render();}).catch(()=>{$("list").innerHTML='<div class="empty">Couldn&rsquo;t load the catalog. Refresh to try again.</div>';});
+Promise.all([
+ fetch("mvp-catalog.json?t="+Date.now()).then(r=>r.json()).catch(()=>null),
+ fetch("brand-catalog.json?t="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null),
+ fetch(CSV_URL+"?t="+Date.now()).then(r=>r.text()).catch(()=>"")
+]).then(([mvp,inf,csv])=>{
+ BR=[...(mvp?fromMVP(mvp):[]),...(inf?fromInf(inf):[])];
+ if(csv){const R=parseRows(csv),h=R[0];USED=R.slice(1).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||"").trim()])))
+  .filter(d=>(d.status||"").toLowerCase()==="available"&&d.photo_url&&d.price_usd);
+  const pick=[...USED].sort(()=>Math.random()-.5).slice(0,10);
+  $("urow").innerHTML=pick.map(d=>'<a class="ucard" href="./?q=%23'+d.id+'#shop"><img loading="lazy" src="'+esc(d.photo_url)+'" alt=""><div>'+esc([d.brand,d.mold].filter(x=>x&&x!=="unknown").join(" "))+'<b>$'+esc(d.price_usd)+'</b></div></a>').join("");
+  $("ustrip").hidden=!pick.length;}
+ $("foot").textContent=(mvp?"MVP / Axiom / Streamline stock as of "+mvp.generated+". ":"")+"Stock can change before I order, so I'll always confirm first.";
+ $("nb").textContent=BR.length;render();tray();});
 </script>
 </body>
 </html>

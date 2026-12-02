@@ -8,7 +8,7 @@ Its URLs are shaped  /<brand>-<mold>/<plastic>, so the sitemap alone gives
 every brand -> mold -> plastic. One request per mold page adds the mold's
 proper name and photo. No prices or stock are collected.
 """
-import json, re, sys, time, urllib.request, datetime, html as H
+import json, re, sys, time, urllib.request, urllib.parse, datetime, html as H
 
 BRANDS = {  # display name -> Infinite URL slug
     "ABC Discs": "abc", "Alfa Discs": "alfa-discs", "Birdie Disc Golf Supply": "birdie-disc-golf-supply",
@@ -54,7 +54,44 @@ def flight_info(page):
 
 def nice(slug):
     w = slug.replace("-", " ").split()
-    return " ".join(x.upper() if x in ("x", "z", "s", "g", "k1", "k3", "xl") or len(x) <= 2 and x.isalpha() and x not in ("of",) else x.capitalize() for x in w)
+    return " ".join(x.upper() if x in ("x", "z", "s", "g", "k1", "k3", "xl") or re.match(r"^[a-z]{1,3}\d", x) or len(x) <= 2 and x.isalpha() and x not in ("of",) else x.capitalize() for x in w)
+
+
+def mold_name(page, brand):
+    """Mold name from an Infinite mold page title. Titles vary: 'Drop', 'Dynamic Discs Heist - Distance Driver',
+    'Kastaplast Alva Disc Golf Driver', 'Latitude 64 Latitude 64 Fire Disc Golf Disc - Pictures...'."""
+    t = re.search(r"<title>(.*?)</title>", page, re.S)
+    if not t:
+        return ""
+    full = re.sub(r"\s+", " ", H.unescape(t.group(1))).strip()
+    full = re.split(r" Disc Golf (?:Disc|Driver|Putter|Midrange|Mid-Range)\b| - | \| ", full)[0].strip()
+    prefs = sorted({brand, brand.replace(" Disc Golf", ""), brand.replace(" Discs", ""), brand.replace(" Disc", ""),
+                    brand.split()[0]}, key=len, reverse=True)
+    changed = True
+    while changed:  # strip the brand, even when it's repeated
+        changed = False
+        for pref in prefs:
+            if full.lower().startswith(pref.lower() + " "):
+                full, changed = full[len(pref) + 1:].strip(), True
+                break
+    return full
+
+
+def fit_slug(title_name, mslug):
+    """Keep only the title words that spell the URL's mold (drops 'Overstable Distance Driver by X' etc.);
+    if the title doesn't start with the mold, fall back to the URL name."""
+    k = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())
+    toks = title_name.split()
+    for want in (mslug, re.sub(r"^the-", "", mslug)):
+        for n in range(1, len(toks) + 1):
+            if k(" ".join(toks[:n])) == k(want):
+                return " ".join(toks[:n]).strip(" ,.;:-")
+    t = re.sub(r"^Discs\s+", "", re.split(r"\s+by\s+", title_name)[0]).strip(" ,.;:-")
+    if t and (k(mslug).endswith(k(t)) or k(mslug).startswith(k(t))):  # title dropped part of the name ("Wolf" for lone-wolf)
+        return nice(mslug)
+    if t and len(t.split()) <= 3:  # short title that just spells the mold differently ("Wild Honey", "Fu Shang")
+        return t
+    return nice(mslug)
 
 
 def main(dst):
@@ -70,21 +107,15 @@ def main(dst):
                 molds.setdefault(mold_slug, set()).add(plastic)
         items = []
         for ms, plastics in sorted(molds.items()):
-            page = get(f"{SITE}/{ms}")
-            t = re.search(r"<title>(.*?) Disc Golf Disc", page)
-            full = H.unescape(t.group(1)).strip() if t else nice(ms)
-            mold = re.sub(r"^" + re.escape(name.split()[0]) + r"(\s+\S+)?\s+", "", full) if full.lower().startswith(name.split()[0].lower()) else full
-            # brand names like "Lone Star Disc Bowie" -> strip the whole brand prefix when present
-            for pref in (name, name.replace(" Disc Golf", ""), name.replace(" Discs", ""), name.replace(" Disc", "")):
-                if full.lower().startswith(pref.lower() + " "):
-                    mold = full[len(pref) + 1:]
-                    break
+            page = get(f"{SITE}/{urllib.parse.quote(ms)}")
             img = re.search(r'(?:https://infinitediscs\.com/)?(Inf_Uploads/DiscProducts/W240_[^"\'\s)]+\.(?:webp|jpe?g|png))', page, re.I)
-            if not t:  # not a disc page (bag, apparel...)
+            fl = flight_info(page)
+            if not (img or fl[0]):  # not a disc page (bag, apparel...) or didn't load
                 continue
+            mold = fit_slug(mold_name(page, name), ms[len(slug) + 1:])
             items.append({"mold": mold.strip(), "img": f"{SITE}/{img.group(1)}" if img else "",
                           "plastics": sorted({nice(p) for p in plastics}), "slug": ms,
-                          **dict(zip(("flight", "type"), flight_info(page)))})
+                          **dict(zip(("flight", "type"), fl))})
         out["brands"].append({"brand": name, "molds": items})
         total += len(items)
         print(f"{name}: {len(items)} molds", flush=True)

@@ -201,6 +201,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("#sendText,#sendE
 
 const qm=new URLSearchParams(location.search).get("type");if(MODES[qm])MODE=qm;
 discBlock();syncMode();
+{const u=new URLSearchParams(location.search),d=document.querySelector(".disc");
+ for(const k of ["brand","mold","plastic"]){const v=u.get(k);if(v){const i=d.querySelector("."+k);i.value=v;i.dispatchEvent(new Event("input",{bubbles:true}));}}}
 </script>
 </body>
 </html>

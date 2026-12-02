@@ -181,6 +181,7 @@
     text-decoration:none;cursor:pointer;transition:all .15s ease;}
   .claimemail:hover{background:rgba(58,214,214,.1);border-color:var(--aqua);transform:translateY(-1px);}
   .claimemail svg{width:14px;height:14px;}
+  .alertme{display:inline-block;padding:12px 18px;border-radius:10px;background:var(--aqua);color:#04231b;font-weight:800;text-decoration:none;}
   .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 20px;}
   /* ---------- TESTIMONIALS ---------- */
   .testi{max-width:1180px;margin:44px auto 8px;padding:0 20px;}
@@ -231,6 +232,8 @@
   .reqcta{max-width:1180px;margin:10px auto 0;padding:0 20px;}
   .reqcta .inner{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 18px;border-radius:14px;
     background:linear-gradient(160deg,#0f2f39,#0a1c23);border:1px solid var(--aqua-deep);color:var(--foam);font-size:15px;}
+  .reqcta .reqbtns{display:flex;gap:8px;flex-wrap:wrap;}
+  .reqcta a.sec{background:transparent;color:var(--aqua);border:1px solid var(--aqua);}
   .reqcta a{flex:none;padding:11px 16px;border-radius:10px;background:var(--aqua);color:#04231b;font-weight:800;text-decoration:none;}
   .testi .more{display:block;width:max-content;margin:6px auto 0;padding:11px 18px;border-radius:11px;border:1px solid var(--aqua);color:var(--aqua);font-weight:800;text-decoration:none;}
   .topnav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:4px;font-size:14px;font-weight:700;}
@@ -393,7 +396,7 @@
   </div>
 </section>
 <main id="grid"></main>
-<div class="reqcta"><div class="inner"><span>🔎 <b>Don&rsquo;t see the disc you want?</b> Tell me the mold and I&rsquo;ll order it, or text you when one comes out of the water.</span><a href="wishlist.html">Request a disc →</a></div></div>
+<div class="reqcta"><div class="inner"><span>🔎 <b>Don&rsquo;t see your disc?</b></span><span class="reqbtns"><a href="wishlist.html?type=notify">🔔 Alert me when found</a><a class="sec" href="wishlist.html">Order it →</a></span></div></div>
 <button id="cartFab" type="button" aria-label="Open cart">🛒 Cart <span class="cnt" id="cartCnt">0</span> <span id="cartSum"></span></button>
 <div id="cartBg"></div>
 <aside id="cart" aria-label="Your cart" aria-hidden="true">
@@ -533,7 +536,7 @@ function draw(f){const q=(f||"").trim().toLowerCase().replace(/^#/,"");const qNu
  // all sold/claimed discs collect at the very bottom as social proof
  if(sold.length){sold.sort(byPrice);
   html+='<section class="catsec soldsec"><div class="cathead"><h2>On hold</h2><span class="ct">'+sold.length+' reserved</span></div><div class="catgrid">'+sold.map(card).join("")+'</div></section>';}
- document.getElementById("grid").innerHTML=html||'<div class="empty">No discs match.</div>';}
+ document.getElementById("grid").innerHTML=html||'<div class="empty">No discs match.'+(document.getElementById("q").value.trim()?'<br><br><a class="alertme" href="wishlist.html?type=notify&mold='+encodeURIComponent(document.getElementById("q").value.trim())+'">🔔 Text me when one turns up</a>':'')+'</div>';}
 async function load(){try{
  const r=await fetch(CSV_URL+"?t="+Date.now());if(!r.ok)throw new Error("HTTP "+r.status);
  NORM=objs(parseCSV(await r.text())).map(d=>({...d,status:(d.status||"available").toLowerCase()}));

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disc Diver — Disc Request</title>
+<meta name="description" content="Tell Disc Diver what disc you're after. I'll order it for you, or text you the moment one comes out of the water.">
+<style>
+  :root{--ink:#eaf6f6;--muted:#9fc0c2;--faint:#6f9497;--panel:#0e2129;--panel2:#122a33;--line:#1d3b44;--aqua:#3ad6d6;--aqua-deep:#1a8f9a;--foam:#c8f2ee;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:#081820;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.55;}
+  a{color:inherit;}
+  .nav{position:sticky;top:0;z-index:10;background:rgba(8,24,32,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;}
+  .nav img{width:38px;height:38px;border-radius:50%;object-fit:cover;}
+  .nav .brand{font-weight:800;font-size:17px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px;}
+  .nav a.l{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;padding:6px 4px;}
+  .nav a.l:hover,.nav a.l.on{color:var(--aqua);}
+  .hero{text-align:center;padding:40px 20px 22px;background:radial-gradient(120% 90% at 50% -10%,#0d4a5a 0%,#093642 40%,#081820 100%);}
+  .eyebrow{margin:0 0 10px;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--aqua);font-weight:700;}
+  h1{margin:0;font-size:clamp(34px,7.5vw,58px);font-weight:800;letter-spacing:-.03em;line-height:1.02;
+    background:linear-gradient(180deg,#eafcfb,#7fd9dd);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .lede{margin:14px auto 0;max-width:48ch;color:var(--foam);font-size:17px;opacity:.92;}
+  .wrap{max-width:720px;margin:0 auto;padding:22px 20px 10px;}
+  .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;}
+  .mode{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 12px;text-align:center;cursor:pointer;
+    color:var(--ink);font-family:inherit;transition:all .15s ease;}
+  .mode .mi{font-size:26px;display:block;line-height:1.1;}
+  .mode b{display:block;font-size:14.5px;margin-top:6px;}
+  .mode small{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.35;}
+  .mode:hover{border-color:var(--aqua-deep);}
+  .mode[aria-pressed="true"]{border-color:var(--aqua);background:linear-gradient(160deg,rgba(58,214,214,.16),rgba(58,214,214,.04));box-shadow:0 0 0 1px var(--aqua) inset;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;}
+  .card h2{margin:0 0 4px;font-size:17px;font-weight:800;}
+  .card .hint{margin:0 0 12px;color:var(--muted);font-size:13px;}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  label{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--muted);margin:10px 0 4px;}
+  input,select,textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);
+    color:var(--ink);font:15px var(--sans);}
+  input::placeholder,textarea::placeholder{color:var(--faint);}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--aqua);outline-offset:1px;}
+  textarea{resize:vertical;min-height:70px;}
+  .disc{position:relative;border:1px dashed var(--line);border-radius:12px;padding:4px 14px 14px;margin-top:12px;}
+  .disc .dn{position:absolute;top:-10px;left:12px;background:var(--panel);padding:0 6px;font-size:11px;font-weight:800;color:var(--aqua);letter-spacing:.06em;text-transform:uppercase;}
+  .disc .rm{position:absolute;top:-12px;right:10px;background:var(--panel);border:0;color:var(--faint);font-size:20px;cursor:pointer;}
+  .instock{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(58,214,214,.1);border:1px solid var(--aqua-deep);font-size:13.5px;}
+  .instock a{color:var(--aqua);font-weight:800;}
+  .add{margin-top:12px;background:none;border:1px dashed var(--aqua-deep);color:var(--aqua);border-radius:10px;padding:10px;width:100%;
+    font:700 14px var(--sans);cursor:pointer;}
+  .add:hover{background:rgba(58,214,214,.08);}
+  .pref{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap;}
+  .pref label{display:flex;align-items:center;gap:7px;margin:0;font-size:14px;color:var(--ink);font-weight:600;letter-spacing:0;cursor:pointer;}
+  .pref input{width:auto;accent-color:var(--aqua);}
+  .send{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+  .btn{flex:1;min-width:200px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 18px;border-radius:12px;
+    font:800 16px var(--sans);text-decoration:none;border:1px solid var(--aqua);cursor:pointer;}
+  .btn.p{background:var(--aqua);color:#04231b;} .btn.s{background:transparent;color:var(--aqua);}
+  .btn:hover{filter:brightness(1.06);transform:translateY(-1px);}
+  .err{color:#f2a49c;font-size:13.5px;margin:8px 0 0;min-height:1em;}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 6px;}
+  .how div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;color:var(--muted);}
+  .how b{display:block;color:var(--foam);font-size:14px;margin-bottom:2px;}
+  footer{padding:26px 20px 46px;text-align:center;color:var(--faint);font-size:12.5px;}
+  [hidden]{display:none !important;}
+  @media (max-width:560px){.modes{grid-template-columns:1fr;} .mode{display:flex;align-items:center;gap:12px;text-align:left;}
+    .mode .mi{font-size:24px;} .mode b{margin-top:0;} .row{grid-template-columns:1fr;} .how{grid-template-columns:1fr;}
+    .nav a.l{font-size:13px;padding:6px 2px;} .nav .brand span{display:none;}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="./"><img src="logo.jpg" alt=""><span>Disc Diver</span></a>
+  <a class="l" href="./#shop">Shop</a>
+  <a class="l" href="stories.html">Stories</a>
+  <a class="l on" href="wishlist.html">Disc Request</a>
+</div></nav>
+
+<header class="hero">
+  <p class="eyebrow">Tell me what you&rsquo;re after</p>
+  <h1>Disc request</h1>
+  <p class="lede">Hunting a specific mold? Lost one in the water? Fill this out and I&rsquo;ll order it, or text you the second one comes out of the swamp.</p>
+</header>
+
+<main class="wrap">
+  <div class="modes" role="group" aria-label="What do you need?">
+    <button type="button" class="mode" data-mode="order" aria-pressed="true"><span class="mi">🛒</span><span><b>Order it for me</b><small>I&rsquo;ll source it and quote you a price</small></span></button>
+    <button type="button" class="mode" data-mode="notify" aria-pressed="false"><span class="mi">🔔</span><span><b>Tell me when one turns up</b><small>Get a text when I find a match</small></span></button>
+    <button type="button" class="mode" data-mode="lost" aria-pressed="false"><span class="mi">🆘</span><span><b>I lost my disc</b><small>Tell me where it went in</small></span></button>
+  </div>
+
+  <form id="f" novalidate>
+    <section class="card">
+      <h2 id="discHead">Which disc?</h2>
+      <p class="hint" id="discHint">As much or as little as you know. Mold is the big one.</p>
+      <div id="discs"></div>
+      <button type="button" class="add" id="addDisc">+ Add another disc</button>
+    </section>
+
+    <section class="card" id="lostCard" hidden>
+      <h2>Where did it go in?</h2>
+      <p class="hint">Course, hole, and roughly when. The more detail, the better my odds.</p>
+      <div class="row">
+        <div><label for="course">Course</label><input id="course" placeholder="e.g. Bryant Lake, hole 7"></div>
+        <div><label for="when">When</label><input id="when" placeholder="e.g. late October"></div>
+      </div>
+      <label for="ink">Name / number written on it?</label>
+      <input id="ink" placeholder="e.g. &quot;JAKE 612-555…&quot; or none">
+    </section>
+
+    <section class="card">
+      <h2>How do I reach you?</h2>
+      <div class="row">
+        <div><label for="name">Your name *</label><input id="name" autocomplete="name" required></div>
+        <div><label for="phone">Cell</label><input id="phone" type="tel" autocomplete="tel" placeholder="for a text when it's found"></div>
+      </div>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" placeholder="optional">
+      <label for="more">Anything else?</label>
+      <textarea id="more" placeholder="Budget, how soon you need it, ok with used, etc."></textarea>
+      <p class="err" id="err"></p>
+    </section>
+
+    <div class="send">
+      <a class="btn p" id="sendText" href="#">💬 Text my request</a>
+      <a class="btn s" id="sendEmail" href="#">✉️ Email it</a>
+    </div>
+  </form>
+
+  <div class="how">
+    <div><b>1. Send it</b>Your request lands in my texts or inbox.</div>
+    <div><b>2. I go hunting</b>Ordering, diving, and checking every new batch.</div>
+    <div><b>3. You get a text</b>When I&rsquo;ve got it, I&rsquo;ll reach out with the price.</div>
+  </div>
+</main>
+
+<footer>No account, no spam &mdash; I only reach out about the discs you ask for. &middot; <a href="./">discdiver.com</a></footer>
+
+<script>
+const PHONE="+16122039883", EMAIL="juddyneal@gmail.com";
+const CSV_URL="https://raw.githubusercontent.com/summitaiautomations-ui/juddy/claude/photobooth-disc-pics-vueawx/disc-pics-data/sheet.csv";
+const MODES={
+ order:{head:"Which disc?",hint:"As much or as little as you know. Mold is the big one.",tag:"ORDER REQUEST",verb:"Could you order this for me?"},
+ notify:{head:"What should I watch for?",hint:"I'll text you when a match comes out of the water or shows up in a new batch.",tag:"WATCH LIST",verb:"Please let me know when you find one of these!"},
+ lost:{head:"Describe your lost disc",hint:"Brand, mold, color, and any stamp or marks help me spot it.",tag:"LOST DISC",verb:"I lost this disc, please keep an eye out for it!"}};
+let MODE="order", N=0, STOCK=[];
+const $=id=>document.getElementById(id);
+function discBlock(){N++;const d=document.createElement("div");d.className="disc";d.innerHTML=
+ '<span class="dn">Disc '+N+'</span>'+(N>1?'<button type="button" class="rm" aria-label="Remove disc">&times;</button>':'')+
+ '<div class="row"><div><label>Brand</label><input class="brand" list="brands" placeholder="Innova, Discraft, MVP…"></div>'+
+ '<div><label>Mold *</label><input class="mold" placeholder="Destroyer, Buzzz, Envy…"></div></div>'+
+ '<div class="row"><div><label>Plastic</label><input class="plastic" placeholder="Star, ESP, Neutron…"></div>'+
+ '<div><label>Color</label><input class="color" placeholder="any"></div></div>'+
+ '<div class="row"><div><label>Weight</label><input class="weight" placeholder="e.g. 170-175g"></div>'+
+ '<div class="budgetWrap"><label>Max budget</label><input class="budget" inputmode="decimal" placeholder="$"></div></div>'+
+ '<div class="instock" hidden></div>';
+ $("discs").appendChild(d);syncMode();d.querySelector(".mold").focus({preventScroll:true});}
+function syncMode(){const m=MODES[MODE];$("discHead").textContent=m.head;$("discHint").textContent=m.hint;
+ document.querySelectorAll(".mode").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===MODE)));
+ $("lostCard").hidden=MODE!=="lost";$("addDisc").hidden=MODE==="lost";
+ document.querySelectorAll(".budgetWrap").forEach(e=>e.hidden=MODE==="lost");
+ if(MODE==="lost")document.querySelectorAll(".disc").forEach((d,i)=>{if(i>0)d.remove();});}
+document.querySelector(".modes").addEventListener("click",e=>{const b=e.target.closest(".mode");if(!b)return;MODE=b.dataset.mode;syncMode();});
+$("addDisc").addEventListener("click",discBlock);
+$("discs").addEventListener("click",e=>{if(e.target.closest(".rm"))e.target.closest(".disc").remove();});
+
+// live "already in stock" check against the shop inventory
+function norm(s){return(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");}
+$("discs").addEventListener("input",e=>{const d=e.target.closest(".disc");if(!d||MODE==="lost")return;
+ const mold=norm(d.querySelector(".mold").value),brand=norm(d.querySelector(".brand").value),box=d.querySelector(".instock");
+ if(mold.length<3||!STOCK.length){box.hidden=true;return;}
+ const hits=STOCK.filter(x=>norm(x.mold)===mold&&(!brand||norm(x.brand).includes(brand)||brand.includes(norm(x.brand))));
+ if(!hits.length){box.hidden=true;return;}
+ box.hidden=false;box.innerHTML='🎉 Good news: <b>'+hits.length+'</b> '+(d.querySelector(".mold").value.trim())+(hits.length>1?'s are':' is')+
+  ' in stock right now ('+hits.slice(0,4).map(x=>'#'+x.id+' $'+x.price_usd).join(", ")+(hits.length>4?'…':'')+'). '+
+  '<a href="./?q='+encodeURIComponent(d.querySelector(".mold").value.trim())+'#shop">See them in the shop →</a>';});
+fetch(CSV_URL+"?t="+Date.now()).then(r=>r.text()).then(t=>{const L=t.trim().split("\n").map(l=>l.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map(c=>c.replace(/,$/,"").replace(/^"|"$/g,"").replace(/""/g,'"')));
+ const h=L[0];STOCK=L.slice(1).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]||""]))).filter(x=>(x.status||"").toLowerCase()==="available");
+ const bl=[...new Set(STOCK.map(x=>x.brand).filter(b=>b&&b!=="unknown"))].sort();
+ const dl=document.createElement("datalist");dl.id="brands";dl.innerHTML=bl.map(b=>'<option value="'+b+'">').join("");document.body.appendChild(dl);}).catch(()=>{});
+
+function build(){const m=MODES[MODE],v=id=>$(id).value.trim();
+ const discs=[...document.querySelectorAll(".disc")].map(d=>{const g=c=>d.querySelector("."+c).value.trim();
+  return{brand:g("brand"),mold:g("mold"),plastic:g("plastic"),color:g("color"),weight:g("weight"),budget:MODE==="lost"?"":g("budget")};})
+  .filter(x=>x.mold||x.brand||x.color);
+ if(!v("name"))return{err:"Please add your name."};
+ if(!discs.length)return{err:"Tell me at least the mold or brand of the disc."};
+ if(!v("phone")&&!v("email"))return{err:"Add a cell or email so I can reach you."};
+ const lines=discs.map((x,i)=>(discs.length>1?(i+1)+". ":"• ")+[x.brand,x.plastic,x.mold].filter(Boolean).join(" ")+
+  (x.color?", "+x.color:"")+(x.weight?", "+x.weight:"")+(x.budget?", up to $"+x.budget.replace(/^\$/,""):""));
+ let body="["+m.tag+"] Hi Disc Diver! "+m.verb+"\n\n"+lines.join("\n");
+ if(MODE==="lost")body+="\n\nLost at: "+(v("course")||"?")+(v("when")?"\nWhen: "+v("when"):"")+"\nWritten on it: "+(v("ink")||"nothing");
+ if(v("more"))body+="\n\nNotes: "+v("more");
+ body+="\n\nName: "+v("name")+(v("phone")?"\nCell: "+v("phone"):"")+(v("email")?"\nEmail: "+v("email"):"");
+ const subj="Disc Diver "+m.tag.toLowerCase()+" — "+discs.map(x=>x.mold||x.brand).join(", ")+" ("+v("name")+")";
+ return{body,subj};}
+document.addEventListener("click",e=>{const b=e.target.closest("#sendText,#sendEmail");if(!b)return;
+ const r=build();$("err").textContent=r.err||"";if(r.err){e.preventDefault();$("err").scrollIntoView({behavior:"smooth",block:"center"});return;}
+ b.href=b.id==="sendText"?"sms:"+PHONE+"?&body="+encodeURIComponent(r.body)
+  :"mailto:"+EMAIL+"?bcc=summitaiautomations@gmail.com&subject="+encodeURIComponent(r.subj)+"&body="+encodeURIComponent(r.body);});
+
+const qm=new URLSearchParams(location.search).get("type");if(MODES[qm])MODE=qm;
+discBlock();syncMode();
+</script>
+</body>
+</html>

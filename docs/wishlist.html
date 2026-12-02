@@ -204,5 +204,11 @@ discBlock();syncMode();
 {const u=new URLSearchParams(location.search),d=document.querySelector(".disc");
  for(const k of ["brand","mold","plastic"]){const v=u.get(k);if(v){const i=d.querySelector("."+k);i.value=v;i.dispatchEvent(new Event("input",{bubbles:true}));}}}
 </script>
+<script>/* friends & family visitors get a link back to their order list */
+try{if(localStorage.getItem("dd_ff_seen")){const n=JSON.parse(localStorage.getItem("dd_ff")||"[]").reduce((a,i)=>a+(i.qty||1),0);
+ const a=document.createElement("a");a.href="friends-and-family.html";a.className=document.querySelector(".nav-in .l")?"l":"";
+ a.textContent="👋 Friends & Family"+(n?" ("+n+")":"");a.style.cssText="color:#3ad6d6;font-weight:800";
+ const nav=document.querySelector(".topnav")||document.querySelector(".nav-in");
+ const first=nav.querySelector(".topnav a, .nav-in .l");nav.insertBefore(a,first);}}catch(_){}</script>
 </body>
 </html>

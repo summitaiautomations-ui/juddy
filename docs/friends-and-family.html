@@ -11,6 +11,13 @@
   *{box-sizing:border-box;}
   body{margin:0;background:#081820;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.5;padding-bottom:90px;}
   a{color:inherit;}
+  .nav{background:rgba(8,24,32,.92);border-bottom:1px solid var(--line);}
+  .nav-in{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;}
+  .nav .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;text-decoration:none;margin-right:auto;}
+  .nav .brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;}
+  .nav a.l{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;}
+  .nav a.l:hover{color:var(--aqua);}
+  @media (max-width:520px){.nav .brand span{display:none;} .nav a.l{font-size:13px;}}
   .hero{text-align:center;padding:30px 20px 18px;background:radial-gradient(120% 90% at 50% -10%,#0d4a5a 0%,#093642 40%,#081820 100%);}
   .hero img{width:74px;height:74px;border-radius:50%;object-fit:cover;box-shadow:0 8px 24px rgba(0,0,0,.5);}
   .eyebrow{margin:10px 0 6px;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--aqua);font-weight:700;}
@@ -69,6 +76,8 @@
   .iw{max-width:1100px;margin:30px auto 0;padding:0 20px;}
   .iw .iin{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--panel);}
   .iw h2{margin:0 0 4px;font-size:19px;font-weight:800;} .iw p.s{margin:0 0 12px;color:var(--muted);font-size:13.5px;}
+  #iBrand{width:100%;max-width:420px;padding:12px 14px;border-radius:11px;border:1px solid var(--aqua-deep);background:var(--panel2);color:var(--ink);font:600 15px var(--sans);}
+  #iBrand:focus{outline:2px solid var(--aqua);outline-offset:1px;}
   .bchips{display:flex;flex-wrap:wrap;gap:7px;}
   .bchip{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--foam);font:700 13px var(--sans);cursor:pointer;}
   .bchip:hover{border-color:var(--aqua-deep);} .bchip[aria-pressed="true"]{background:var(--aqua);border-color:var(--aqua);color:#04231b;}
@@ -109,11 +118,14 @@
 </style>
 </head>
 <body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="./"><img src="logo.jpg" alt=""><span>Disc Diver</span></a>
+  <a class="l" href="./#shop">Used discs</a><a class="l" href="stories.html">Stories</a><a class="l" href="wishlist.html">Request</a>
+</div></nav>
 <header class="hero">
-  <img src="logo.jpg" alt="Disc Diver">
-  <p class="eyebrow">Order new discs through me &middot; MVP &middot; Axiom &middot; Streamline &middot; + 22 more brands</p>
+  <p class="eyebrow">New discs, ordered through me</p>
   <h1>Friends &amp; Family</h1>
-  <p class="lede">Below is MVP&rsquo;s current catalog with live stock by weight, plus <a href="#otherBrands" style="color:var(--aqua)">20+ other brands &amp; gear</a> I can get through Infinite. Build your list, send it to me, and I&rsquo;ll text you a price before anything&rsquo;s ordered.</p>
+  <p class="lede">Below is MVP&rsquo;s current catalog with live stock by weight, plus <a href="#otherBrands" style="color:var(--aqua)">25+ other brands &amp; gear</a>. Build your list, send it to me, and I&rsquo;ll text you a price before anything&rsquo;s ordered.</p>
   <div class="steps"><span><b>1</b> Tap weights</span><span><b>2</b> Add color notes</span><span><b>3</b> Text me the list</span><span><b>4</b> I quote &amp; order</span></div>
 </header>
 
@@ -133,10 +145,9 @@
 </main>
 <section class="iw" id="otherBrands"><div class="iin">
   <h2>🏷️ Want a different brand, or gear?</h2>
-  <p class="s">I can also order these through Infinite Discs wholesale. Pick a brand or gear type, tell me what you want, and it goes on the same list.</p>
-  <div class="bchips" id="bchips"></div>
-  <p class="s" style="margin:14px 0 8px">🎒 <b style="color:var(--foam)">Gear too:</b> bags, carts, apparel, accessories and more.</p>
-  <div class="bchips" id="gchips"></div>
+  <p class="s">I can get 25+ other brands plus bags, carts and gear. Pick one, tell me what you want, and it goes on the same list.</p>
+  <label for="iBrand" class="sr" style="position:absolute;left:-9999px">Brand or gear</label>
+  <select id="iBrand"><option value="">Choose a brand or gear type…</option></select>
   <div class="iform" id="iform" hidden>
     <div class="full"><label for="iMold">Mold *</label><input id="iMold" placeholder="e.g. Pain, Mantra, Shield"></div>
     <div><label for="iPl">Plastic</label><input id="iPl" placeholder="any"></div>
@@ -194,7 +205,7 @@ function render(){if(!CAT)return;
 function tray(){const ks=Object.keys(PICK),n=ks.reduce((a,k)=>a+PICK[k].qty,0);
  $("fab").classList.toggle("show",n>0);$("fabN").textContent="· "+n+" disc"+(n>1?"s":"");
  $("sum").textContent=n+" disc"+(n===1?"":"s")+" picked";
- $("tl").innerHTML=ks.length?ks.map(k=>{const p=PICK[k];return '<div class="ti"><div class="tr"><div class="tn">'+esc(p.mold)+'<small>'+esc(p.plastic)+(p.gear?(p.w?' · '+esc(p.w):''):' · '+esc(wfmt(p.w)))+(p.src==="IW"?' · via Infinite':'')+'</small></div>'+
+ $("tl").innerHTML=ks.length?ks.map(k=>{const p=PICK[k];return '<div class="ti"><div class="tr"><div class="tn">'+esc(p.mold)+'<small>'+esc(p.plastic)+(p.gear?(p.w?' · '+esc(p.w):''):' · '+esc(wfmt(p.w)))+''+'</small></div>'+
   '<div class="qty"><button type="button" data-dec="'+esc(k)+'">−</button><span>'+p.qty+'</span><button type="button" data-inc="'+esc(k)+'">+</button></div></div>'+
   usedNote(p.mold)+'<input data-col="'+esc(k)+'" placeholder="Color / stamp preference (optional)" value="'+esc(p.color||"")+'"></div>';}).join("")
   :'<div class="empty">Nothing picked yet.</div>';}
@@ -202,7 +213,7 @@ function msg(){const ks=Object.keys(PICK);const ln=p=>"• "+(p.qty>1?p.qty+"x "
   :p.plastic+" "+p.mold+" — "+wfmt(p.w)+(p.color?" ("+p.color+")":""));
  const mvp=ks.map(k=>PICK[k]).filter(p=>p.src!=="IW"),iw=ks.map(k=>PICK[k]).filter(p=>p.src==="IW");
  return "[FRIENDS & FAMILY ORDER] Hey Juddy! Here's what I'd like:\n"+
- (mvp.length?"\nFrom MVP:\n"+mvp.map(ln).join("\n")+"\n":"")+(iw.length?"\nFrom Infinite:\n"+iw.map(ln).join("\n")+"\n":"")+
+ (mvp.length?"\nFrom MVP:\n"+mvp.map(ln).join("\n")+"\n":"")+(iw.length?"\nOther brands & gear:\n"+iw.map(ln).join("\n")+"\n":"")+
  ($("nt").value.trim()?"\n\nNotes: "+$("nt").value.trim():"")+"\n\nCan you send me a price? — "+$("nm").value.trim();}
 document.addEventListener("click",e=>{let b;
  if(b=e.target.closest(".pic")){const a=b.dataset.alt.split(" ");if(a.length>1){const i=(a.indexOf(b.getAttribute("src"))+1)%a.length;b.src=a[i];}return;}
@@ -241,21 +252,21 @@ fetch(CSV_URL+"?t="+Date.now()).then(r=>r.text()).then(t=>{const R=parseRows(t),
  document.getElementById("ustrip").hidden=!pick.length;render();}).catch(()=>{});
 
 // ── Other brands via Infinite Discs wholesale (free-text items) ──
-const IW_BRANDS=["ABC Discs","Alfa Discs","Birdie Disc Golf Supply","Clash Discs","Dino Discs","Disctroyer","Divergent Discs","Doomsday Discs","Finish Line Discs","Infinite Discs",
- "Legacy Discs","Lone Star Disc","Meridian Discs","Neptune Discs","Prodiscus","RPM Discs","Thought Space Athletics","Trash Panda Disc Golf","Uplay Disc Golf","Viking Discs","Wing It Disc Golf","Yikun Discs"];
+const IW_BRANDS=["ABC Discs","Alfa Discs","Birdie Disc Golf Supply","Clash Discs","Dino Discs","Discmania","Disctroyer","Divergent Discs","Doomsday Discs",
+ "Dynamic Discs","Finish Line Discs","Infinite Discs","Kastaplast","Latitude 64","Legacy Discs","Lone Star Disc","Meridian Discs","Neptune Discs","Prodiscus",
+ "RPM Discs","Thought Space Athletics","Trash Panda Disc Golf","Uplay Disc Golf","Viking Discs","Westside Discs","Wing It Disc Golf","Yikun Discs"];
 const IW_GEAR=["Bags & backpacks","Carts","Apparel & hats","Accessories (towels, retrievers, grip…)","Glow & UV lights","Mini discs & markers","Starter sets & putter packs","Games & puzzles"];
 let IWB="";
 const isGear=b=>IW_GEAR.includes(b);
-function iwChips(){const c=b=>'<button type="button" class="bchip" aria-pressed="'+(b===IWB)+'">'+esc(b)+'</button>';
- document.getElementById("bchips").innerHTML=IW_BRANDS.map(c).join("");document.getElementById("gchips").innerHTML=IW_GEAR.map(c).join("");
+function iwChips(){const sel=document.getElementById("iBrand");
+ if(sel.options.length<2)sel.innerHTML='<option value="">Choose a brand or gear type…</option><optgroup label="Disc brands">'+
+  IW_BRANDS.map(b=>'<option>'+esc(b)+'</option>').join("")+'</optgroup><optgroup label="Bags, carts &amp; gear">'+IW_GEAR.map(b=>'<option>'+esc(b)+'</option>').join("")+'</optgroup>';
  const g=isGear(IWB),L=(id,t)=>document.querySelector('label[for="'+id+'"]').textContent=t;
  L("iMold",g?"Item *":"Mold *");L("iPl",g?"Brand / model":"Plastic");L("iWt",g?"Size":"Weight");
  document.getElementById("iMold").placeholder=g?"e.g. Grip EQ bag, towel, cart":"e.g. Pain, Mantra, Shield";
  document.getElementById("iWt").placeholder=g?"e.g. L, one size":"e.g. 170-175";}
-document.getElementById("gchips").addEventListener("click",e=>{const b=e.target.closest(".bchip");if(!b)return;IWB=b.textContent;iwChips();
- document.getElementById("iform").hidden=false;document.getElementById("iok").textContent="";document.getElementById("iMold").focus();});
-document.getElementById("bchips").addEventListener("click",e=>{const b=e.target.closest(".bchip");if(!b)return;IWB=b.textContent;iwChips();
- document.getElementById("iform").hidden=false;document.getElementById("iok").textContent="";document.getElementById("iMold").focus();});
+document.getElementById("iBrand").addEventListener("change",e=>{IWB=e.target.value;iwChips();
+ document.getElementById("iform").hidden=!IWB;document.getElementById("iok").textContent="";if(IWB)document.getElementById("iMold").focus();});
 document.getElementById("iAdd").addEventListener("click",()=>{const g=id=>document.getElementById(id).value.trim();
  if(!g("iMold")){document.getElementById("iok").textContent="Type the mold first.";return;}
  const pl=IWB+(g("iPl")?" "+g("iPl"):""),k="IW|"+pl+"|"+g("iMold")+"|"+g("iWt")+"|"+Date.now();

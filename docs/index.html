@@ -83,7 +83,7 @@
   .bundlebar .inner{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
     background:linear-gradient(90deg,var(--aqua),var(--foam));color:#04231b;border-radius:14px;
     padding:13px 20px;font-weight:800;font-size:15.5px;letter-spacing:.01em;box-shadow:0 8px 24px rgba(58,214,214,.28);}
-  .bundlebar .sub{font-weight:800;font-size:14.5px;color:#021510;opacity:1;}
+  .bundlebar .sub{font-weight:800;font-size:14.5px;color:#021510;opacity:1;text-transform:none;margin-top:0;}
   .contactbar{max-width:640px;margin:20px auto 4px;padding:0 20px;text-align:center;}
   .contactbar .cbtitle{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.02em;margin-bottom:10px;}
   .contactbar .cbrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
@@ -225,7 +225,8 @@
   .factorybanner{position:absolute;left:0;right:0;bottom:0;z-index:2;background:linear-gradient(90deg,#e9fbff,#9ff0f0);
     color:#03313a;font-size:10.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;text-align:center;padding:5px 6px;
     box-shadow:0 -2px 10px rgba(0,0,0,.25);border-top:1px solid rgba(255,255,255,.6);}
-  .factorybar .inner{background:linear-gradient(90deg,#e9fbff,#9ff0f0);cursor:pointer;border:0;width:100%;font-family:inherit;}
+  .factorybar .inner{background:transparent;border:1px solid rgba(159,240,240,.45);color:var(--foam);box-shadow:none;cursor:pointer;width:100%;font-family:inherit;font-size:14px;padding:10px 16px;}
+  .factorybar .inner .sub{color:var(--aqua);}
   .factorybar .inner:hover{filter:brightness(1.04);}
   .reqcta{max-width:1180px;margin:10px auto 0;padding:0 20px;}
   .reqcta .inner{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 18px;border-radius:14px;
@@ -234,6 +235,18 @@
   .testi .more{display:block;width:max-content;margin:6px auto 0;padding:11px 18px;border-radius:11px;border:1px solid var(--aqua);color:var(--aqua);font-weight:800;text-decoration:none;}
   .topnav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:4px;font-size:14px;font-weight:700;}
   .topnav a{color:var(--aqua);text-decoration:none;} .topnav a:hover{text-decoration:underline;}
+  #filtBtn{display:none;}
+  @media (max-width:640px){
+    .shopbar-in{gap:8px;padding:10px 14px;}
+    .stats{flex-basis:100%;}
+    #q{order:1;flex:1 1 60%;min-width:0;}
+    #filtBtn{display:inline-flex;order:2;align-items:center;gap:6px;padding:11px 14px;border-radius:11px;border:1px solid var(--line);
+      background:var(--panel);color:var(--ink);font:700 14px var(--sans);cursor:pointer;}
+    #filtBtn[aria-expanded="true"]{border-color:var(--aqua);color:var(--aqua);}
+    .shopbar-in select,#fcToggle{display:none;order:3;flex:1 1 45%;}
+    .shopbar.open .shopbar-in select,.shopbar.open #fcToggle{display:block;}
+    .shopbar{position:relative;}
+  }
   /* ---------- CART ---------- */
   .claim.incart{background:transparent;color:var(--aqua);}
   .solo{display:block;text-align:center;margin-top:6px;font-size:12px;color:var(--faint);text-decoration:none;}
@@ -361,13 +374,13 @@
       <option value="cond">Best condition</option>
     </select>
     <button id="fcToggle" type="button" aria-expanded="false" aria-controls="fcsec">📈 Flight chart</button>
+    <button id="filtBtn" type="button" aria-expanded="false">⚙︎ Filters</button>
     <input id="q" type="search" placeholder="Search mold, brand, plastic, color, stamp&hellip;" autocomplete="off" aria-label="Search discs">
   </div>
 </div>
+<div class="bundlebar"><div class="inner">🚚 Free shipping at <b>$45</b> &nbsp;&middot;&nbsp; 💸 <b>$5 off</b> at $60 <span class="sub">&middot; any combo, applied in your cart</span></div></div>
 <div class="bundlebar factorybar" id="factoryBar" hidden><button type="button" class="inner" id="factoryBtn">🏭 Fresh from the factory &mdash; <b id="factoryN">0</b>&nbsp;brand‑new, never‑thrown discs <span class="sub">&middot; tap to see them</span></button></div>
-<div class="bundlebar shipping-offer"><div class="inner"><strong>Free standard shipping on orders $45+</strong></div></div>
-<div class="bundlebar" style="margin-top:8px"><div class="inner">💸 Spend <b>$60</b> &mdash; take <b>$5 off</b> &amp; shipping&rsquo;s on me <span class="sub">&middot; any combo of discs</span></div></div>
-<p class="shipnote">🛒 Tap <b>Add to cart</b> on as many discs as you want, then send me the whole order in one text (<b>612-203-9883</b>) &mdash; no account needed.</p>
+<p class="shipnote">Add discs to your cart, then text me the whole order. No account needed.</p>
 <section class="fcsec" id="fcsec" hidden>
   <div class="fcbox">
     <div class="fchead"><h2>Browse by flight 🥏</h2>
@@ -644,6 +657,8 @@ function factoryBar(){const n=NORM.filter(d=>d.status==="available"&&isFactory(d
 document.getElementById("factoryBtn").addEventListener("click",()=>{SHOW="factory";document.getElementById("showSel").value="factory";
  draw(document.getElementById("q").value);drawChart();document.getElementById("grid").scrollIntoView({behavior:"smooth",block:"start"});});
 try{const q0=new URLSearchParams(location.search).get("q");if(q0)document.getElementById("q").value=q0;}catch(_){}
+document.getElementById("filtBtn").addEventListener("click",e=>{const sb=document.getElementById("shop");const o=!sb.classList.contains("open");
+ sb.classList.toggle("open",o);e.currentTarget.setAttribute("aria-expanded",String(o));});
 load();setInterval(load,120000);
 async function loadTesti(){try{
  const r=await fetch("testimonials/list.json?t="+Date.now());if(!r.ok)return;
